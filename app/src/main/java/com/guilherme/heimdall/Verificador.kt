@@ -76,8 +76,9 @@ object Verificador {
 
             // classificação jurídica: primeiro pelo texto da lista, depois abrindo a notícia
             val pendentes = ArrayList<Concurso>()
+            val casa = a.casa()
             for (c in mapa.values) {
-                if (!c.ativo || c.juridico != null || !a.estaNaRegiao(c)) continue
+                if (c.juridico != null || !a.mostrar(c, casa)) continue
                 val m = Juridico.classificar(c.textoDaLista())
                 if (m != null) { c.juridico = true; c.motivo = m } else pendentes += c
             }
@@ -109,6 +110,7 @@ object Verificador {
             val avisar = ArrayList<Pair<Concurso, String>>()
             for (c in mapa.values) {
                 if (c.notificado || !c.ativo || !a.estaNaRegiao(c)) continue
+                if (!a.passaFiltros(c, casa)) { c.notificado = true; continue }
                 if (a.modo == "todos") {
                     avisar += c to (a.motivoInteresse(c) ?: ""); c.notificado = true
                 } else {
@@ -122,7 +124,7 @@ object Verificador {
             a.ufsConhecidas = conhecidas + ufsLidas
             a.ultimaVerificacao = agora
             a.ultimoErro = erros.joinToString("; ")
-            if (avisar.isNotEmpty()) notificar(ctx, avisar)
+            if (avisar.isNotEmpty()) notificar(ctx, avisar, a)
             Resultado(avisar.size, erros.firstOrNull())
         }
 
@@ -141,12 +143,17 @@ object Verificador {
         }
     }
 
-    private fun notificar(ctx: Context, lista: List<Pair<Concurso, String>>) {
+    private fun notificar(ctx: Context, lista: List<Pair<Concurso, String>>, a: Armazem) {
         if (Build.VERSION.SDK_INT >= 33 &&
             ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
         criarCanal(ctx)
         val nm = NotificationManagerCompat.from(ctx)
+        val casa = a.casa()
+        fun onde(c: Concurso): String {
+            val d = a.distancia(c, casa) ?: return ""
+            return if (d < 5) "na sua cidade" else "a $d km de ${casa!!.nome}"
+        }
         val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         val abrirApp = PendingIntent.getActivity(
             ctx, 0, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags
@@ -154,7 +161,7 @@ object Verificador {
         try {
             if (lista.size > 4) {
                 val linhas = NotificationCompat.InboxStyle()
-                lista.take(7).forEach { (c, _) -> linhas.addLine("${c.orgao} (${c.uf})") }
+                lista.take(7).forEach { (c, _) -> linhas.addLine("${c.orgao} (${listOf(c.uf, onde(c)).filter { it.isNotBlank() }.joinToString(", ")})") }
                 if (lista.size > 7) linhas.setSummaryText("e mais ${lista.size - 7}")
                 nm.notify(
                     1, NotificationCompat.Builder(ctx, CANAL)
@@ -168,7 +175,7 @@ object Verificador {
                     val abrir = PendingIntent.getActivity(
                         ctx, c.url.hashCode(), Intent(Intent.ACTION_VIEW, Uri.parse(c.url)), flags
                     )
-                    val detalhe = listOf(c.vagas, c.cargos, prazoLegivel(c.prazo)).filter { it.isNotBlank() }.joinToString(" · ")
+                    val detalhe = listOf(onde(c), c.vagas, c.cargos, prazoLegivel(c.prazo)).filter { it.isNotBlank() }.joinToString(" · ")
                     nm.notify(
                         c.url.hashCode(), NotificationCompat.Builder(ctx, CANAL)
                             .setSmallIcon(R.drawable.ic_notif)

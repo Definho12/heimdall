@@ -29,13 +29,29 @@ object Juridico {
     private val ignorar = Regex(
         "regimes? juridicos?|pessoas? juridicas?|natureza juridica|seguranca juridica|personalidade juridica|" +
             "juiz de fora|tribunal de contas (do estado|da uniao|dos municipios)? ?(recomenda|determin)|" +
-            "conforme (o |a )?(tribunal|decisao judicial)"
+            "conforme (o |a )?(tribunal|decisao judicial)|" +
+            "(professor|docente)[a-z ]{0,40}(de |em )?(direito|ciencias juridicas|pratica juridica)"
     )
 
     /** Retorna o motivo (ex.: "Advogado") ou null se não achou nada jurídico. */
     fun classificar(texto: String): String? {
         val t = ignorar.replace(normalizar(texto), " ")
         return termos.firstOrNull { it.first.containsMatchIn(t) }?.second
+    }
+
+    private val reProfessor = Regex("professor|docente|magisterio|\\bpeb\\b|educacao infantil|regente de classe|infantil|fundamental|basica|anos (iniciais|finais)|substitut|visitante")
+    private val reOutros = Regex("varios|diversos|diversas|areas|cargos|\\be\\b|,")
+
+    /** Concurso só para dar aula (o usuário não quer esses). */
+    fun soProfessor(c: Concurso): Boolean {
+        val cargos = normalizar(c.cargos)
+        if (cargos.isNotBlank() && !cargos.contains("varios cargos")) {
+            val partes = cargos.split(Regex(",|;|/|\\be\\b")).map { it.trim() }.filter { it.isNotEmpty() }
+            return partes.isNotEmpty() && partes.all { reProfessor.containsMatchIn(it) }
+        }
+        val t = normalizar(c.titulo)
+        val depois = t.substringAfter("professor", t.substringAfter("docente", ""))
+        return reProfessor.containsMatchIn(t) && !reOutros.containsMatchIn(depois)
     }
 
     /** Palavras-chave próprias do usuário (separadas por vírgula). */

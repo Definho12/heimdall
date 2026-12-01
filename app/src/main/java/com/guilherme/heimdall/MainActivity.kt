@@ -139,6 +139,8 @@ fun TelaLista(a: Armazem, versao: Int, primeiraVez: Boolean, onAjustes: () -> Un
     var progresso by remember { mutableStateOf("") }
     var aviso by remember(versao) { mutableStateOf(a.ultimoErro) }
     var ultima by remember(versao) { mutableLongStateOf(a.ultimaVerificacao) }
+    var pertoPrimeiro by remember { mutableStateOf(false) }
+    val casa = remember(versao) { a.casa() }
 
     fun atualizar() {
         if (ocupado) return
@@ -155,14 +157,17 @@ fun TelaLista(a: Armazem, versao: Int, primeiraVez: Boolean, onAjustes: () -> Un
         if (primeiraVez || System.currentTimeMillis() - a.ultimaVerificacao > TimeUnit.HOURS.toMillis(1)) atualizar()
     }
 
-    val visiveis = remember(todos, filtro, busca) {
+    val visiveis = remember(todos, filtro, busca, pertoPrimeiro, casa) {
         val b = Juridico.normalizar(busca.trim())
-        todos.filter { it.ativo && a.estaNaRegiao(it) }
+        todos.filter { a.mostrar(it, casa) }
             .filter { filtro == "todos" || a.motivoInteresse(it) != null }
             .filter { b.isEmpty() || Juridico.normalizar(it.textoDaLista() + " " + it.uf).contains(b) }
-            .sortedWith(compareByDescending<Concurso> { ehNovo(it) }.thenBy { diasRestantes(it.prazo)?.let { d -> if (d < 0) 99999 else d } ?: 9999 })
+            .let { l ->
+                if (pertoPrimeiro) l.sortedBy { a.distancia(it, casa) ?: 99999 }
+                else l.sortedWith(compareByDescending<Concurso> { ehNovo(it) }.thenBy { diasRestantes(it.prazo)?.let { d -> if (d < 0) 99999 else d } ?: 9999 })
+            }
     }
-    val semClassificar = todos.count { it.ativo && a.estaNaRegiao(it) && it.juridico == null }
+    val semClassificar = todos.count { it.juridico == null && a.mostrar(it, casa) }
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -194,6 +199,7 @@ fun TelaLista(a: Armazem, versao: Int, primeiraVez: Boolean, onAjustes: () -> Un
         Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(filtro == "juridicos", { filtro = "juridicos" }, { Text("Jurídicos") })
             FilterChip(filtro == "todos", { filtro = "todos" }, { Text("Todos") })
+            FilterChip(pertoPrimeiro, { pertoPrimeiro = !pertoPrimeiro }, { Text("Mais perto") })
             Spacer(Modifier.weight(1f))
             Text("${visiveis.size}", color = Apagado, fontSize = 13.sp, modifier = Modifier.align(Alignment.CenterVertically))
         }
@@ -216,7 +222,7 @@ fun TelaLista(a: Armazem, versao: Int, primeiraVez: Boolean, onAjustes: () -> Un
         } else {
             LazyColumn(contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(visiveis, key = { it.url }) { c ->
-                    CartaoConcurso(c, a.motivoInteresse(c)) {
+                    CartaoConcurso(c, a.motivoInteresse(c), a.distancia(c, casa), casa?.nome) {
                         ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(c.url)))
                     }
                 }
@@ -228,7 +234,7 @@ fun TelaLista(a: Armazem, versao: Int, primeiraVez: Boolean, onAjustes: () -> Un
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun CartaoConcurso(c: Concurso, motivo: String?, onClick: () -> Unit) {
+fun CartaoConcurso(c: Concurso, motivo: String?, km: Int?, cidadeCasa: String?, onClick: () -> Unit) {
     val dias = diasRestantes(c.prazo)
     Column(
         Modifier.fillMaxWidth().background(Cartao, RoundedCornerShape(14.dp)).clickable(onClick = onClick).padding(14.dp)
@@ -244,6 +250,7 @@ fun CartaoConcurso(c: Concurso, motivo: String?, onClick: () -> Unit) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             if (ehNovo(c)) Etiqueta("NOVO", Ouro, cheio = true)
             if (motivo != null) Etiqueta(motivo, Ouro)
+            if (km != null) Etiqueta(if (km < 5) "Na sua cidade" else "$km km de ${cidadeCasa ?: "você"}", Texto.copy(alpha = .8f))
             val prazoTxt = when {
                 dias == null -> c.prazo
                 dias < 0 -> "Prazo: ${c.prazo}"
@@ -277,10 +284,15 @@ fun TelaAjustes(a: Armazem, onVoltar: () -> Unit, onPermissao: () -> Unit) {
     var horas by remember { mutableIntStateOf(a.horas) }
     var palavras by remember { mutableStateOf(a.palavras) }
     var escolhendoEstado by remember { mutableStateOf(false) }
+    var cidade by remember { mutableStateOf(a.cidadeCasa) }
+    var raio by remember { mutableIntStateOf(a.raioKm) }
+    val cidadeAchada = remember(cidade) { Cidades.buscar(cidade) }
 
     fun salvar() {
         val mudouHoras = horas != a.horas
         a.estado = estado; a.ufs = ufs; a.nacional = nacional; a.modo = modo; a.horas = horas; a.palavras = palavras.trim()
+        if (cidadeAchada != null) a.cidadeCasa = cidadeAchada.toString()
+        a.raioKm = raio
         // concursos que passam a interessar por causa das palavras novas não devem virar uma enxurrada de avisos
         Trabalho.agendar(ctx, mudou = mudouHoras)
     }
@@ -317,6 +329,23 @@ fun TelaAjustes(a: Armazem, onVoltar: () -> Unit, onPermissao: () -> Unit) {
             Spacer(Modifier.height(6.dp))
             LinhaSwitch("Concursos nacionais (federais)", nacional) { nacional = it }
         }
+        Secao("Sua cidade", "Uso para dizer a que distância fica cada concurso (em linha reta).") {
+            OutlinedTextField(
+                cidade, { cidade = it }, Modifier.fillMaxWidth(), singleLine = true,
+                placeholder = { Text("ex.: Divino/MG") }, shape = RoundedCornerShape(12.dp),
+            )
+            Text(
+                if (cidadeAchada != null) "Encontrei: ${cidadeAchada.nome} (${cidadeAchada.uf})" else "Não achei essa cidade",
+                color = if (cidadeAchada != null) Apagado else Alerta, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp),
+            )
+        }
+        Secao("Distância máxima", "Concursos de órgãos do estado todo (tribunais, polícias) e nacionais sempre aparecem.") {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(0, 100, 200, 300, 500).forEach { km ->
+                    FilterChip(raio == km, { raio = km }, { Text(if (km == 0) "Qualquer" else "$km km") })
+                }
+            }
+        }
         Secao("Me avisar de") {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(modo == "juridico", { modo = "juridico" }, { Text("Só jurídicos") })
@@ -325,7 +354,7 @@ fun TelaAjustes(a: Armazem, onVoltar: () -> Unit, onPermissao: () -> Unit) {
             Spacer(Modifier.height(8.dp))
             Text(
                 "Jurídico = tribunais, MP, Defensoria, Procuradorias, Polícia Civil/Federal, cartórios e cargos como advogado, " +
-                    "procurador, analista judiciário ou que pedem formação em Direito.", color = Apagado, fontSize = 12.sp,
+                    "procurador, analista judiciário ou que pedem formação em Direito. Vagas só de professor ficam de fora.", color = Apagado, fontSize = 12.sp,
             )
         }
         Secao("Palavras extras", "Também aviso quando aparecer alguma destas palavras (separe por vírgula).") {

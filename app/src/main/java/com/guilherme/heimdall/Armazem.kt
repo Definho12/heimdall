@@ -5,6 +5,8 @@ import java.io.File
 
 /** Guarda os ajustes e a lista de concursos já vistos. */
 class Armazem(ctx: Context) {
+    init { Cidades.carregar(ctx) }
+
     private val p = ctx.getSharedPreferences("heimdall", Context.MODE_PRIVATE)
     private val arq = File(ctx.filesDir, "concursos.json")
 
@@ -38,6 +40,33 @@ class Armazem(ctx: Context) {
         get() = p.getString("palavras", "")!!
         set(v) = p.edit().putString("palavras", v).apply()
 
+    /** cidade do usuário, para mostrar a distância dos concursos */
+    var cidadeCasa: String
+        get() = p.getString("cidade", "Divino/MG")!!
+        set(v) = p.edit().putString("cidade", v).apply()
+
+    /** 0 = qualquer distância */
+    var raioKm: Int
+        get() = p.getInt("raio", 0)
+        set(v) = p.edit().putInt("raio", v).apply()
+
+    fun casa(): Cidade? = Cidades.buscar(cidadeCasa)
+
+    /** Distância em linha reta até a cidade do concurso, ou null se não deu para saber a cidade. */
+    fun distancia(c: Concurso, casa: Cidade? = casa()): Int? {
+        val h = casa ?: return null
+        val l = Cidades.localDe(c) ?: return null
+        return Cidades.distanciaKm(h, l)
+    }
+
+    /** Filtros gerais: nada de vaga só de professor, e respeita a distância máxima. */
+    fun passaFiltros(c: Concurso, casa: Cidade? = casa()): Boolean {
+        if (Juridico.soProfessor(c)) return false
+        val r = raioKm
+        if (r > 0) { val d = distancia(c, casa); if (d != null && d > r) return false }
+        return true
+    }
+
     var ultimaVerificacao: Long
         get() = p.getLong("ultima", 0)
         set(v) = p.edit().putLong("ultima", v).apply()
@@ -65,4 +94,6 @@ class Armazem(ctx: Context) {
     fun palavrasProprias(c: Concurso): String? = Juridico.palavraPropria(c.textoDaLista(), palavras)
 
     fun estaNaRegiao(c: Concurso) = c.uf in ufs || (c.uf == Estados.NACIONAL && nacional)
+
+    fun mostrar(c: Concurso, casa: Cidade? = casa()) = c.ativo && estaNaRegiao(c) && passaFiltros(c, casa)
 }
