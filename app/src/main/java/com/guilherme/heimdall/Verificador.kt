@@ -125,6 +125,8 @@ object Verificador {
             a.ultimaVerificacao = agora
             a.ultimoErro = erros.joinToString("; ")
             if (avisar.isNotEmpty()) notificar(ctx, avisar, a)
+            progresso("Conferindo alertas especiais…")
+            try { Alertas.verificar(ctx, a, mapa.values) } catch (_: Exception) { }
             Resultado(avisar.size, erros.firstOrNull())
         }
 

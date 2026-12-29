@@ -24,7 +24,10 @@ jobs:
           N=$(grep -o 'data-url="[^"]*"' amostras/sudeste.html | cut -d'"' -f2 | head -3)
           i=1; for u in $N; do curl -sL -A "$UA" --max-time 40 "$u" -o amostras/noticia$i.html; i=$((i+1)); done
           ls -la amostras
-          mkdir -p app/src/test/resources && cp amostras/*.html app/src/test/resources/
+          curl -sL -A "$UA" --max-time 40 "https://news.google.com/rss/search?q=PCMG+OR+%22PC+MG%22+OR+%22Pol%C3%ADcia+Civil+de+Minas%22+concurso&hl=pt-BR&gl=BR&ceid=BR:pt-419" -o amostras/google-pcmg.xml || true
+          curl -sL -A "$UA" --max-time 40 "https://www.pciconcursos.com.br/pesquisa/?p=PCMG" -o amostras/pesquisa-pcmg.html || true
+          ls -la amostras
+          mkdir -p app/src/test/resources && cp amostras/*.html amostras/*.xml app/src/test/resources/ 2>/dev/null || true
       - name: Build
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties

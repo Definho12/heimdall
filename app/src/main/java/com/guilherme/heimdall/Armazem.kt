@@ -67,6 +67,21 @@ class Armazem(ctx: Context) {
         return true
     }
 
+    /** alertas especiais (separados por vírgula) */
+    var alertas: String
+        get() = p.getString("alertas", "PCMG")!!
+        set(v) = p.edit().putString("alertas", v).apply()
+
+    /** concursos abertos já avisados pelo alerta especial */
+    var alertasAvisados: Set<String>
+        get() = p.getStringSet("alertasAvisados", emptySet())!!.toSet()
+        set(v) = p.edit().putStringSet("alertasAvisados", v).apply()
+
+    /** alertas cujas notícias já foram lidas uma vez (as antigas não geram aviso) */
+    var alertasIniciados: Set<String>
+        get() = p.getStringSet("alertasIniciados", emptySet())!!.toSet()
+        set(v) = p.edit().putStringSet("alertasIniciados", v).apply()
+
     var ultimaVerificacao: Long
         get() = p.getLong("ultima", 0)
         set(v) = p.edit().putLong("ultima", v).apply()

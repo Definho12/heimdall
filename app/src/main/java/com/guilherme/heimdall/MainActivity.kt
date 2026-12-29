@@ -14,6 +14,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -57,6 +58,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         Verificador.criarCanal(this)
+        Alertas.criarCanal(this)
         if (Armazem(this).estado != null) Trabalho.agendar(this)
         setContent {
             MaterialTheme(
@@ -212,6 +214,15 @@ fun TelaLista(a: Armazem, versao: Int, primeiraVez: Boolean, onAjustes: () -> Un
                 color = Apagado, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 2.dp),
             )
         }
+        val destaques = remember(todos, versao) { Alertas.abertos(a, todos) }
+        val noticias = remember(todos, versao, ultima) { Alertas.noticias(ctx) }
+        Alertas.termos(a).forEach { termo ->
+            CartaoAlerta(
+                termo,
+                destaques.filter { it.first == termo }.map { it.second },
+                noticias.filter { it.termo == termo }.sortedByDescending { it.data }.take(2),
+            ) { url -> ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+        }
         if (visiveis.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
                 Text(
@@ -264,6 +275,37 @@ fun CartaoConcurso(c: Concurso, motivo: String?, km: Int?, cidadeCasa: String?, 
 }
 
 @Composable
+fun CartaoAlerta(termo: String, abertos: List<Concurso>, noticias: List<Noticia>, onAbrir: (String) -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp)
+            .background(Ouro.copy(alpha = .08f), RoundedCornerShape(14.dp))
+            .border(BorderStroke(1.dp, Ouro.copy(alpha = .55f)), RoundedCornerShape(14.dp))
+            .padding(12.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("★ $termo", color = Ouro, fontSize = 15.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+            Etiqueta(if (abertos.isNotEmpty()) "INSCRIÇÕES ABERTAS" else "De olho", Ouro, cheio = abertos.isNotEmpty())
+        }
+        abertos.forEach { c ->
+            Text(
+                "${c.orgao} · ${Verificador.prazoLegivel(c.prazo)}", color = Texto, fontSize = 13.sp,
+                modifier = Modifier.fillMaxWidth().clickable { onAbrir(c.url) }.padding(top = 6.dp),
+            )
+        }
+        if (noticias.isEmpty() && abertos.isEmpty()) {
+            Text("Ainda sem notícias. Te aviso forte assim que sair algo.", color = Apagado, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+        }
+        noticias.forEach { n ->
+            Text(
+                SimpleDateFormat("dd/MM", Locale.ROOT).format(n.data) + " · " + n.titulo,
+                color = Texto.copy(alpha = .85f), fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth().clickable { onAbrir(n.url) }.padding(top = 6.dp),
+            )
+        }
+    }
+}
+
+@Composable
 fun Etiqueta(t: String, cor: Color, cheio: Boolean = false) {
     Text(
         t, color = if (cheio) Fundo else cor, fontSize = 11.sp, fontWeight = FontWeight.Medium,
@@ -286,6 +328,7 @@ fun TelaAjustes(a: Armazem, onVoltar: () -> Unit, onPermissao: () -> Unit) {
     var escolhendoEstado by remember { mutableStateOf(false) }
     var cidade by remember { mutableStateOf(a.cidadeCasa) }
     var raio by remember { mutableIntStateOf(a.raioKm) }
+    var alertas by remember { mutableStateOf(a.alertas) }
     val cidadeAchada = remember(cidade) { Cidades.buscar(cidade) }
 
     fun salvar() {
@@ -293,6 +336,7 @@ fun TelaAjustes(a: Armazem, onVoltar: () -> Unit, onPermissao: () -> Unit) {
         a.estado = estado; a.ufs = ufs; a.nacional = nacional; a.modo = modo; a.horas = horas; a.palavras = palavras.trim()
         if (cidadeAchada != null) a.cidadeCasa = cidadeAchada.toString()
         a.raioKm = raio
+        a.alertas = alertas.trim()
         // concursos que passam a interessar por causa das palavras novas não devem virar uma enxurrada de avisos
         Trabalho.agendar(ctx, mudou = mudouHoras)
     }
@@ -328,6 +372,12 @@ fun TelaAjustes(a: Armazem, onVoltar: () -> Unit, onPermissao: () -> Unit) {
             }
             Spacer(Modifier.height(6.dp))
             LinhaSwitch("Concursos nacionais (federais)", nacional) { nacional = it }
+        }
+        Secao("Alertas especiais", "Aviso forte (som e vibração) quando sair edital, notícia importante ou abrirem as inscrições. Ignora estado, distância e filtros. Separe por vírgula.") {
+            OutlinedTextField(
+                alertas, { alertas = it }, Modifier.fillMaxWidth(), singleLine = true,
+                placeholder = { Text("ex.: PCMG, TJMG") }, shape = RoundedCornerShape(12.dp),
+            )
         }
         Secao("Sua cidade", "Uso para dizer a que distância fica cada concurso (em linha reta).") {
             OutlinedTextField(
