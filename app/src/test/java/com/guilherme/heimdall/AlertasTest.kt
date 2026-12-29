@@ -35,11 +35,6 @@ class AlertasTest {
             l.take(12).forEach { rel.append("  ${it.data} | ${it.fonte} | ${it.titulo} | importante=${Alertas.importante(it.titulo)}\n") }
             assertTrue("google vazio (${xml.take(200)})", l.isNotEmpty())
         }
-        amostra("pesquisa-pcmg.html")?.let { html ->
-            val l = Alertas.lerPesquisaPci(html, "PCMG")
-            rel.append("pci: ${l.size}, batem: ${l.count { Alertas.corresponde(it.titulo, "PCMG") }}\n")
-            l.filter { Alertas.corresponde(it.titulo, "PCMG") }.take(12).forEach { rel.append("  ${it.titulo} | ${it.url}\n") }
-        }
         File("build/alertas-relatorio.txt").writeText(rel.toString())
     }
 }

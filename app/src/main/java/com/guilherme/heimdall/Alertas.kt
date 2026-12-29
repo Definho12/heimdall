@@ -53,7 +53,7 @@ object Alertas {
 
     /** Palavras de notícia que importa (evita avisar de cada artigo de "dicas de estudo"). */
     private val reImportante = Regex(
-        "edital|inscric|autoriz|banca|cronograma|vagas|publicad|saiu|sai |lanca|abre|abert|homolog|nomea|convoca|retific|previsto|anunci|data da prova|gabarito|resultado"
+        "edital|inscric|autoriz|banca|cronograma|vagas|publicad|saiu|sai |lanca|abre|abert|homolog|nomea|nomei|convoca|retific|previsto|anunci|data da prova|gabarito|resultado"
     )
 
     fun termos(a: Armazem): List<String> =
@@ -160,11 +160,6 @@ object Alertas {
             try {
                 val xml = Jsoup.connect(urlGoogle(termo)).userAgent(UA).ignoreContentType(true).timeout(25_000).execute().body()
                 achadas += lerGoogleNoticias(xml, termo)
-            } catch (_: Exception) { }
-            try {
-                val html = Jsoup.connect("https://www.pciconcursos.com.br/pesquisa/?p=" + URLEncoder.encode(termo, "UTF-8"))
-                    .userAgent(UA).timeout(25_000).execute().body()
-                achadas += lerPesquisaPci(html, termo)
             } catch (_: Exception) { }
             val chaveTermo = Juridico.normalizar(termo)
             val primeiraVez = chaveTermo !in iniciados
