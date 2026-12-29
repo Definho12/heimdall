@@ -1,0 +1,13 @@
+google: 100, batem: 85
+  1795680000000 | Direção Concursos | Concurso PC MG: documento detalha divisão das 3 mil vagas autorizadas | importante=true
+  1795766400000 | Ache Concursos | Concurso PC-MG 2027 é autorizado e tem 3 mil vagas previstas | importante=true
+  1795939200000 | Focus Concursos | Concurso PC MG: 3 mil vagas autorizadas; veja a divisão | importante=true
+  1795593600000 | Estratégia Concursos | Concurso PC MG: autorizado para 3 mil vagas! | importante=true
+  1792047600000 | Blog Gran Cursos Online | Concurso PCMG: quais cargos podem ser ofertados no edital? | importante=true
+  1791442800000 | Qconcursos Folha Dirigida | Concurso PC MG: delegada confirma edital este ano com 3 mil vagas | importante=true
+  1795766400000 | Instagram | A Polícia Civil de Minas Gerais está autorizada a realizar um novo concurso público com até 3 mil vagas. A distribuição foi detalhada em documento do Comitê de Orçamento e Finanças (Cofin), após autorização do Governo de Minas. A maior parte das oport | importante=true
+  1791270000000 | Ceisc | Concurso PC-MG: Governador do Estado anuncia novo edital com 3 mil vagas ainda em 2026 | importante=true
+  1789974000000 | Agência Minas | Governo de Minas nomeia 266 novos servidores de concurso da Polícia Civil | importante=true
+  1791270000000 | Monster Concursos | Concurso PC MG: governo anuncia 3 mil vagas para a Polícia Civil | importante=true
+  1797494400000 | Qconcursos Folha Dirigida | Concurso PC MG: veja o percentual das disciplinas mais cobradas | importante=false
+  1791270000000 | Estratégia Concursos | Concurso PC MG é anunciado; serão 3 mil vagas! | importante=true

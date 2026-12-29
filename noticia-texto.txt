@@ -1,0 +1,3 @@
+noticia1: null | Coren - SP abre concurso com 76 vagas e salários de até R$ 10.692,00 Oportunidades contemplam 76 vagas imediatas e cadastro reserva em diversos cargos
+noticia2: null | PM - SP: Edital de concurso público oferece 2.000 vagas para Aluno-Soldado Excelente oportunidade para quem possui ensino médio completo e busca estab
+noticia3: Procuradoria | Prefeitura de Itu - SP abre concurso com 94 vagas e salários de até R$ 18.847,36 Oportunidades contemplam todos os níveis de escolaridade com vencimen

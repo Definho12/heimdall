@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-br" itemscope itemtype="https://schema.org/WebPage">
+<head>
+    <meta charset="utf-8">
+    <title>PCI Concursos</title>
+            <meta name="description" content="Concursos Públicos com inscrições abertas e previstas, empregos, estágios, provas, simulados e apostilas preparatórias.">
+                    <meta name="keywords" content="concursos, concurso, concursos publicos, empregos, estagios, curriculo, apostila">
+                        <meta name="robots" content="index,follow,noarchive">
+                <meta name="viewport" content="width=device-width">
+                <meta name="theme-color" content="#205c98">
+        <meta name="msapplication-TileColor" content="#205c98">
+        <meta name="msapplication-TileImage" content="https://www.pciconcursos.com.br/logo.png">
+                <meta itemprop="name" content="PCI Concursos">
+        <meta itemprop="description" content="Concursos Públicos com inscrições abertas e previstas, empregos, estágios, provas, simulados e apostilas preparatórias.">
+        <meta itemprop="image" content="https://www.pciconcursos.com.br/img/imgsocial_pci.png">
+                    <meta itemprop="url" content="https://www.pciconcursos.com.br/concursos/norte/">
+                <meta property="og:type" content="webpage">
+        <meta property="og:title" content="PCI Concursos">
+        <meta property="og:site_name" content="PCI Concursos">
+                    <meta property="og:url" content="https://www.pciconcursos.com.br/concursos/norte/">
+                <meta property="og:description" content="Concursos Públicos com inscrições abertas e previstas, empregos, estágios, provas, simulados e apostilas preparatórias.">
+                    <meta property="fb:app_id" content="211905988988008">
+                <meta property="fb:pages" content="115036158551264">
+        <meta property="og:locale" content="pt_BR">
+        <meta property="og:image" content="https://www.pciconcursos.com.br/img/imgsocial_pci.png">
+                    <meta property="article:publisher" content="https://www.facebook.com/pciconcursos">
+                <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#205c98">
+    <meta name="apple-mobile-web-app-title" content="PCI Concursos">
+            <link rel="apple-touch-icon" href="https://www.pciconcursos.com.br/logo.png">
+                <link rel="search" type="application/opensearchdescription+xml" title="PCI Concursos"
+              href="https://www.pciconcursos.com.br/pesquisa.xml">
+                <link rel="manifest" href="https://www.pciconcursos.com.br/manifest.json">
+                <link rel="icon" href="https://www.pciconcursos.com.br/favicon.ico">
+                <link rel="canonical" href="https://www.pciconcursos.com.br/concursos/norte/">
+        <base target="_top">
+<link rel="dns-prefetch" href="https://cdn.pci.app.br">
+<link rel="preconnect" href="https://cdn.pci.app.br">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/bootstrap.css?31998384">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/custom.css?31998384?31998384">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/all.min.css?31998384">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/slicknav.min.css?31998384">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/site.css?31998384?31998384">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/concursos.css?31998384?31998384">
+<script src="https://www.pciconcursos.com.br/js/jquery.js"></script>
+</head>
+<body>
+<div id="menu_nav"></div>
+
+<div id="center">
+    <div id="g-login">
+    <div class="header-bar">
+                    <i class="fab fa-google google-icon"></i>
+            <span id="btn-login" class="login-btn">Entrar com Google</span>
+            </div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const btnLogin = document.getElementById('btn-login');
+        if (btnLogin) {
+            btnLogin.addEventListener('click', function () {
+                fazerLogin();
+            });
+        }
+        const btnLogout = document.getElementById('btn-logout');
+        if (btnLogout) {
+            btnLogout.addEventListener('click', function () {
+                fazerLogout();
+            });
+        }
+    });
+
+    function fazerLogin() {
+        fetch('/google-auth-api?action=getAuthUrl')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.open(data.authUrl, 'googleLogin', 'width=500,height=600');
+                    const verificar = setInterval(() => {
+                        fetch('/google-auth-api?action=checkLogin')
+                            .then(r => r.json())
+                            .then(resultado => {
+                                if (resultado.success && resultado.logged_in) {
+                                    clearInterval(verificar);
+                                    window.location.reload();
+                                }
+                            });
+                    }, 3000);
+                    setTimeout(() => clearInterval(verificar), 300000);
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+            });
+    }
+
+    function fazerLogout() {
+        fetch('/google-auth-api?action=logout')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.reload();
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+            });
+    }
+</script>    <div id="header">
+        <h1 id="logo"><a href="https://www.pciconcursos.com.br/"><img src="https://www.pciconcursos.com.br/img/pcitopo.svg" alt="PCI Concursos"
+                                                       title="PCI Concursos" width="150" height="81"></a></h1>
+        <nav id="menu-topo">
+            <ul>
+                <li class="live"><a href="https://www.pciconcursos.com.br/concursos/"><span class="num">56.945</span> vagas em concursos</a></li>
+                <li><a href="https://www.pciconcursos.com.br/apostilas/">apostilas</a></li>
+                <li><a href="https://www.pciconcursos.com.br/noticias/">notícias</a></li>
+                <li><a href="https://www.pciconcursos.com.br/provas/"><span class="num">267.209</span> provas</a></li>
+                <li><a href="https://www.pciconcursos.com.br/contato/">contato</a></li>
+                <li class="wide-only"><a href="https://www.pciconcursos.com.br/colaborar/">colaborar</a></li>
+                <li class="wide-only"><a href="https://www.pciconcursos.com.br/mcp">MCP</a></li>
+            </ul>
+        </nav>
+    </div>
+
+
+    <nav id="menu">
+        <ul id="menu_lateral">
+            <li class="pginicial"><a href="https://www.pciconcursos.com.br/" class="m_paginainicial"><i class="menu-i fas fa-home"></i>Página
+                    Inicial</a></li>
+            <li><a href="https://www.pciconcursos.com.br/apostilas/" class="m_apostilas"><i
+                            class="menu-i fas fa-book"></i>Apostilas</a></li>
+            <li><a href="https://www.pciconcursos.com.br/noticias/" class="m_noticias"><i class="menu-i fas fa-newspaper"></i>Notícias</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/" class="m_concursos"><i class="menu-i fa-kit fa-i-br"></i>Concursos</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/nacional/" class="m_nacional"><i class="menu-i fas fa-flag"></i>Nacional</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/sudeste/" class="m_sudeste"><i
+                            class="menu-i fa-kit fa-i-sudeste"></i>Sudeste</a></li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/sul/" class="m_sul"><i class="menu-i fa-kit fa-i-sul"></i>Sul</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/norte/" class="m_norte"><i class="menu-i fa-kit fa-i-norte"></i>Norte</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/nordeste/" class="m_nordeste"><i
+                            class="menu-i fa-kit fa-i-nordeste"></i>Nordeste</a></li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/" class="m_centrooeste"><i
+                            class="menu-i fa-kit fa-i-centrooeste"></i>Centro-Oeste</a></li>
+            <li><a href="https://www.pciconcursos.com.br/ultimas/" class="m_ultimas"><i class="menu-i fas fa-clock"></i>Últimas</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/mcp" class="m_mcp"><i class="menu-i fas menu-i-mcp"></i>MCP e GPT</a></li>
+            <li><a href="https://www.pciconcursos.com.br/professores/" class="m_professores"><i
+                            class="menu-i fas fa-chalkboard-teacher"></i>Professores</a></li>
+            <li><a href="https://www.pciconcursos.com.br/cargos/" class="m_cargos"><i class="menu-i fas fa-briefcase"></i>Cargos</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/cidades/" class="m_cidades"><i class="menu-i fas fa-city"></i>Cidades</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/vagas/" class="m_vagas"><i class="menu-i fas fa-user-friends"></i>Vagas</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/mapa" class="m_mapa"><i class="menu-i fas fa-map-marked-alt"></i>Mapa</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/simulados/" class="m_simulados"><i
+                            class="menu-i fas fa-tasks"></i>Simulados</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/provas/" class="m_provas"><i class="menu-i fas fa-file-alt"></i>Provas</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/organizadoras/" class="m_organizadoras"><i class="menu-i fas fa-building"></i>Organizadoras</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/colaborar/" class="m_colaborar"><i class="menu-i fas fa-handshake"></i>Colaborar</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/contato/" class="m_contato"><i class="menu-i fas fa-envelope"></i>Contato</a>
+            </li>
+        </ul>
+    </nav>
+    <div id="conteudo">
+        <h1>Concursos Abertos - Norte</h1>
+<div style="position: relative;">
+    <div style="position: absolute; right:0; top:-45px;"><div class="sharelink"><a href="#" onclick="shareLink(&quot;Concursos Abertos - Norte&quot;, &quot;&quot;, &quot;https://www.pciconcursos.com.br/concursos/norte&quot;); return false;" rel="nofollow"><i class="fa-light fa-share-nodes"></i> </a></div></div>
+</div>
+<div id="btn-concursos" style="width:600px; margin:0 auto;">
+    <div style="float:left; width:200px; text-align:center; padding-left:20px;">
+        <ul>
+            <li><object id="svg-mapa-objeto" data="https://www.pciconcursos.com.br/img/regioes.svg" type="image/svg+xml" width="90" height="90"></object></li>
+            <li><abbr class="updated">29/12/2026</abbr></li>
+            <li style="padding:4px 0 6px 0;">Atualizado diariamente</li>
+        </ul>
+    </div>
+    <div style="float:left; width:400px;">
+        <div class="container text-center my-3">
+            <ul class="nav justify-content-center flex-wrap">
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/colaborar/">
+                        <i class="far fa-plus-circle"></i> Informar concurso
+                    </a>
+                </li>
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/ultimas/">
+                        <i class="far fa-clock"></i> Últimas atualizações
+                    </a>
+                </li>
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/concursos/cidades">
+                        <i class="far fa-map-marker-alt"></i> Localizar por cidade
+                    </a>
+                </li>
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/cargos/">
+                        <i class="far fa-briefcase"></i> Pesquisar por cargo
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div style="clear:both;"></div>
+<div class="container my-0">
+    <form method="get" action="https://www.pciconcursos.com.br/pesquisa/" target="_top">
+        <div class="row justify-content-center">
+            <div class="col-10 col-md-6">
+                <div class="input-group">
+                    <input type="text" name="p" value="" class="form-control border-pci" placeholder="Digite sua pesquisa" maxlength="255">
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-outline-pci"> <i class="fas fa-search"></i> Pesquisar </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div id="concursos">
+    <div class="ads_mobi"><div style="width:320px; height:100px; margin:25px auto 0 auto;"><ins class="adsbygoogle" style="display:inline-block;width:320px;height:100px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="1797634041"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></div>
+<div class="ads10"><div class="ads11"><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="9825760010"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><div class="ads12"><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="9825760010"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></div>
+
+    <ul class="ul_estados"><li><a href="https://www.pciconcursos.com.br/concursos/norte/#AC">AC</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#AL">AL</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#AM">AM</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#AP">AP</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#BA">BA</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#CE">CE</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#DF">DF</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#ES">ES</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#GO">GO</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#MA">MA</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#MG">MG</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#MS">MS</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#MT">MT</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#PA">PA</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#PB">PB</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#PE">PE</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#PI">PI</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sul/#PR">PR</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#RJ">RJ</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#RN">RN</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#RO">RO</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#RR">RR</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sul/#RS">RS</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sul/#SC">SC</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#SE">SE</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#SP">SP</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#TO">TO</a></li></ul>
+    <h2>REGIÃO NORTE</h2><div id="AM" class="ua"><div class="uf">AMAZONAS</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/comando-do-9-distrito-naval-am-ro-abre-35-vagas-para-servico-militar-voluntario" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/comando-do-9-distrito-naval-am-ro-abre-35-vagas-para-servico-militar-voluntario" title="Comando do 9º Distrito Naval - AM/RO abre 35 vagas para Serviço Militar Voluntário" rel="bookmark" style="display:block;">Com9ºDN - Comando do 9º Distrito Naval</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/beeb75028c81e9d534d8ab4a39fd7fc0.png" class="lazyload" title="Comando do 9º Distrito Naval - AM/RO abre 35 vagas para Serviço Militar Voluntário"></div>
+<div class="cc">AM</div>
+<div class="cd">35 vagas<br><span>Cabo, Marinheiro Especializado<br><span>Fundamental / Médio / Técnico</span></span>
+</div><div class="ce"><span>03/02/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/dpe-am-abre-concurso-publico-com-salarios-de-ate-8006" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/dpe-am-abre-concurso-publico-com-salarios-de-ate-8006" title="DPE - AM abre concurso público com salários de até R$ 8.006,38" rel="bookmark" style="display:block;">DPE - Defensoria Pública do Estado do Amazonas</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/581107e59cff27de792a61f47c74d526.png" class="lazyload" title="DPE - AM abre concurso público com salários de até R$ 8.006,38"></div>
+<div class="cc">AM</div>
+<div class="cd">5 vagas até R$ 8.006,38<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>04/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-coari-am-retifica-selecao-com-333-vagas-para-professores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-coari-am-retifica-selecao-com-333-vagas-para-professores" title="Prefeitura de Coari (AM) retifica seleção com 333 vagas para professores" rel="bookmark" style="display:block;">Prefeitura de Coari</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/7598ab11b36939152bbefbe8a1dd688f.png" class="lazyload" title="Prefeitura de Coari (AM) retifica seleção com 333 vagas para professores"></div>
+<div class="cc">AM</div>
+<div class="cd">333 vagas até R$ 2.941,14<br><span>Professor<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>05/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-coari-am-abre-selecao-com-255-vagas-na-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-coari-am-abre-selecao-com-255-vagas-na-educacao" title="Prefeitura de Coari - AM abre seleção com 255 vagas na educação" rel="bookmark" style="display:block;">Prefeitura de Coari</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/7598ab11b36939152bbefbe8a1dd688f.png" class="lazyload" title="Prefeitura de Coari - AM abre seleção com 255 vagas na educação"></div>
+<div class="cc">AM</div>
+<div class="cd">255 vagas até R$ 4.000,00<br><span>Vários Cargos<br><span>Fundamental / Superior</span></span>
+</div><div class="ce"><span>05/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-manicore-am-publica-novo-edital-de-selecao-com-613-vagas-para-a-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-manicore-am-publica-novo-edital-de-selecao-com-613-vagas-para-a-educacao" title="Prefeitura de Manicoré - AM publica novo edital de seleção com 613 vagas para a educação" rel="bookmark" style="display:block;">Prefeitura de Manicoré</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6d0f65fe420b70e227b3ffa785f563d4.png" class="lazyload" title="Prefeitura de Manicoré - AM publica novo edital de seleção com 613 vagas para a educação"></div>
+<div class="cc">AM</div>
+<div class="cd">613 vagas até R$ 2.950,54<br><span>Professor, Pedagogo<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>04/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-parintins-am-abre-concurso-com-301-vagas-imediatas-e-cadastro-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-parintins-am-abre-concurso-com-301-vagas-imediatas-e-cadastro-reserva" title="Prefeitura de Parintins - AM abre concurso com 301 vagas imediatas e cadastro reserva" rel="bookmark" style="display:block;">Prefeitura de Parintins</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/588a13bb4e488344b7d185e2b3ef2502.png" class="lazyload" title="Prefeitura de Parintins - AM abre concurso com 301 vagas imediatas e cadastro reserva"></div>
+<div class="cc">AM</div>
+<div class="cd">301 vagas até R$ 4.750,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>21/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-paulo-de-olivenca-am-abre-selecao-com-192-vagas-na-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-paulo-de-olivenca-am-abre-selecao-com-192-vagas-na-educacao" title="Prefeitura de São Paulo de Olivença - AM abre seleção com 192 vagas na educação" rel="bookmark" style="display:block;">Prefeitura de São Paulo de Olivença</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1dd02304269cdf357afc02591af9af0a.png" class="lazyload" title="Prefeitura de São Paulo de Olivença - AM abre seleção com 192 vagas na educação"></div>
+<div class="cc">AM</div>
+<div class="cd">192 vagas<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>29/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-paulo-de-olivenca-am-divulga-processo-seletivo-com-355-vagas-para-semed" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-paulo-de-olivenca-am-divulga-processo-seletivo-com-355-vagas-para-semed" title="Prefeitura de São Paulo de Olivença - AM divulga processo seletivo com 355 vagas para SEMED" rel="bookmark" style="display:block;">Prefeitura de São Paulo de Olivença</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1dd02304269cdf357afc02591af9af0a.png" class="lazyload" title="Prefeitura de São Paulo de Olivença - AM divulga processo seletivo com 355 vagas para SEMED"></div>
+<div class="cc">AM</div>
+<div class="cd">355 vagas até R$ 1.743,00<br><span>Vários Cargos<br><span>Fundamental Incompleto / Fundamental / Médio</span></span>
+</div><div class="ce"><span>06 a<br>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-paulo-de-olivenca-am-abre-processo-seletivo-com-194-vagas-de-nivel-superior" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-paulo-de-olivenca-am-abre-processo-seletivo-com-194-vagas-de-nivel-superior" title="Prefeitura de São Paulo de Olivença - AM abre processo seletivo com 194 vagas de nível superior" rel="bookmark" style="display:block;">Prefeitura de São Paulo de Olivença</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1dd02304269cdf357afc02591af9af0a.png" class="lazyload" title="Prefeitura de São Paulo de Olivença - AM abre processo seletivo com 194 vagas de nível superior"></div>
+<div class="cc">AM</div>
+<div class="cd">194 vagas até R$ 4.434,52<br><span>Vários Cargos<br><span>Superior</span></span>
+</div><div class="ce"><span>06 a<br>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-tabatinga-am-abre-180-vagas-para-professores-em-processo-seletivo" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-tabatinga-am-abre-180-vagas-para-professores-em-processo-seletivo" title="Prefeitura de Tabatinga - AM abre 180 vagas para professores em processo seletivo" rel="bookmark" style="display:block;">Prefeitura de Tabatinga</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/816cbed80534f5b5416a01cfeaa2d083.png" class="lazyload" title="Prefeitura de Tabatinga - AM abre 180 vagas para professores em processo seletivo"></div>
+<div class="cc">AM</div>
+<div class="cd">180 vagas até R$ 2.565,31<br><span>Professor<br><span>Superior</span></span>
+</div><div class="ce"><span>05 a<br>06/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/seduc-am-abre-concurso-com-7862-vagas-e-salarios-de-ate-5864" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/seduc-am-abre-concurso-com-7862-vagas-e-salarios-de-ate-5864" title="SEDUC - AM abre concurso com 7.862 vagas e salários de até R$ 5.864,31" rel="bookmark" style="display:block;">SEDUC - Secretaria de Estado de Educação e Desporto Escolar</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/eb38d0a4e2fb1f634760c53e11d3b82a.png" class="lazyload" title="SEDUC - AM abre concurso com 7.862 vagas e salários de até R$ 5.864,31"></div>
+<div class="cc">AM</div>
+<div class="cd">7862 vagas até R$ 5.864,31<br><span>Vários Cargos<br><span>Fundamental Incompleto / Médio / Superior</span></span>
+</div><div class="ce"><span>25/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/semed-de-boca-do-acre-am-abre-selecao-com-470-vagas-para-niveis-fundamental-medio-e-superior" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/semed-de-boca-do-acre-am-abre-selecao-com-470-vagas-para-niveis-fundamental-medio-e-superior" title="SEMED de Boca do Acre - AM abre seleção com 470 vagas para níveis fundamental, médio e superior" rel="bookmark" style="display:block;">SEMED - Secretaria Municipal de Educação de Boca do Acre</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/dff69bcae4e16ea0a41fece8dc740c08.png" class="lazyload" title="SEMED de Boca do Acre - AM abre seleção com 470 vagas para níveis fundamental, médio e superior"></div>
+<div class="cc">AM</div>
+<div class="cd">470 vagas<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>30/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-itamarati-am-abre-selecao-com-60-vagas-e-salarios-de-ate-2565-para-educacao-indigena" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-itamarati-am-abre-selecao-com-60-vagas-e-salarios-de-ate-2565-para-educacao-indigena" title="Prefeitura de Itamarati - AM abre seleção com 60 vagas e salários de até R$ 2.565,32 para educação indígena" rel="bookmark" style="display:block;">SEMED - Secretaria Municipal de Educação de Itamarati</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6f645408c7ab88d8ce9cf6dc8c2617ff.png" class="lazyload" title="Prefeitura de Itamarati - AM abre seleção com 60 vagas e salários de até R$ 2.565,32 para educação indígena"></div>
+<div class="cc">AM</div>
+<div class="cd">60 vagas até R$ 2.565,32<br><span>Professor Indígena, Merendeira<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>07/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufam-retifica-selecao-para-77-vagas-de-professor-substituto" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufam-retifica-selecao-para-77-vagas-de-professor-substituto" title="UFAM retifica seleção para 77 vagas de professor substituto" rel="bookmark" style="display:block;">UFAM - Universidade Federal do Amazonas</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/bc97974149356ee28725d7430992f3e0.png" class="lazyload" title="UFAM retifica seleção para 77 vagas de professor substituto"></div>
+<div class="cc">AM</div>
+<div class="cd">77 vagas até R$ 8.340,33<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>04 a<br>22/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufam-am-abre-selecao-para-tecnicos-em-linguagem-de-sinais-com-10-vagas-profissionais" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufam-am-abre-selecao-para-tecnicos-em-linguagem-de-sinais-com-10-vagas-profissionais" title="UFAM - AM abre seleção para técnicos em linguagem de sinais com 10 vagas profissionais" rel="bookmark" style="display:block;">UFAM - Universidade Federal do Amazonas</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/bc97974149356ee28725d7430992f3e0.png" class="lazyload" title="UFAM - AM abre seleção para técnicos em linguagem de sinais com 10 vagas profissionais"></div>
+<div class="cc">AM</div>
+<div class="cd">10 vagas até R$ 5.215,39<br><span>Profissional Técnico Especializado em Linguagem de Sinais Nível Superior<br><span>Superior</span></span>
+</div><div class="ce"><span>04 a<br>11/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div id="AC" class="ua"><div class="uf">ACRE</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="da" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/policia-civil-do-estado-do-acre-pcac-e-sead-ac-abrem-concurso-publico-com-salarios-de-ate-19505" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/policia-civil-do-estado-do-acre-pcac-e-sead-ac-abrem-concurso-publico-com-salarios-de-ate-19505" title="Polícia Civil do Estado do Acre (PCAC) e SEAD - AC abrem concurso público com salários de até R$ 19.505,66" rel="bookmark" style="display:block;">PCAC - Polícia Civil do Estado do Acre</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/9b2c82c37fae0d015dedb46c6b92fab7.png" class="lazyload" title="Polícia Civil do Estado do Acre (PCAC) e SEAD - AC abrem concurso público com salários de até R$ 19.505,66"></div>
+<div class="cc">AC</div>
+<div class="cd">139 vagas até R$ 19.505,66<br><span>Vários Cargos<br><span>Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>14/01/2027</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/policia-civil-ac" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-cruzeiro-do-sul-ac-abre-processo-seletivo-para-cadastro-reserva-na-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-cruzeiro-do-sul-ac-abre-processo-seletivo-para-cadastro-reserva-na-educacao" title="Prefeitura de Cruzeiro do Sul - AC abre processo seletivo para cadastro reserva na educação" rel="bookmark" style="display:block;">Prefeitura de Cruzeiro do Sul</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d4c600e2e0f36e2c936c89e3ae535687.png" class="lazyload" title="Prefeitura de Cruzeiro do Sul - AC abre processo seletivo para cadastro reserva na educação"></div>
+<div class="cc">AC</div>
+<div class="cd">Cadastro reserva até R$ 5.130,63<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>04 a<br>11/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sena-madureira-ac-abre-selecao-com-532-vagas-para-a-area-da-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sena-madureira-ac-abre-selecao-com-532-vagas-para-a-area-da-educacao" title="Prefeitura de Sena Madureira - AC abre seleção com 532 vagas para a área da educação" rel="bookmark" style="display:block;">Prefeitura de Sena Madureira</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6cfc55fa49ea736fb247b667cd0ec32f.png" class="lazyload" title="Prefeitura de Sena Madureira - AC abre seleção com 532 vagas para a área da educação"></div>
+<div class="cc">AC</div>
+<div class="cd">532 vagas até R$ 3.206,64<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>13/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufac-ac-abre-processo-seletivo-para-mediadores-pedagogicos-bolsistas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufac-ac-abre-processo-seletivo-para-mediadores-pedagogicos-bolsistas" title="Ufac - AC abre processo seletivo para mediadores pedagógicos bolsistas" rel="bookmark" style="display:block;">Ufac - Universidade Federal do Acre</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/82aec011e756ad7fe83403bc64ff7025.png" class="lazyload" title="Ufac - AC abre processo seletivo para mediadores pedagógicos bolsistas"></div>
+<div class="cc">AC</div>
+<div class="cd">6 vagas até R$ 1.100,00<br><span>Mediador pedagógico<br><span>Superior</span></span>
+</div><div class="ce"><span>04/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div style="padding:10px; margin:0 auto;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2622407619291980" data-ad-slot="4406933812" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div id="AP" class="ua"><div class="uf">AMAPÁ</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/unifap-ap-retifica-concurso-publico-para-professor-do-magisterio-superior-com-11-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/unifap-ap-retifica-concurso-publico-para-professor-do-magisterio-superior-com-11-vagas" title="UNIFAP - AP retifica concurso público para professor do magistério superior com 11 vagas" rel="bookmark" style="display:block;">UNIFAP - Universidade Federal do Amapá</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/47776f291a94656f17e6786ac86c0d3a.png" class="lazyload" title="UNIFAP - AP retifica concurso público para professor do magistério superior com 11 vagas"></div>
+<div class="cc">AP</div>
+<div class="cd">11 vagas até R$ 13.753,96<br><span>Professor<br><span>Superior</span></span>
+</div><div class="ce"><span>04 a<br>22/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/unifap-ap-abre-processo-seletivo-para-7-vagas-de-professor-substituto-em-diversas-areas-do-conhecimento" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/unifap-ap-abre-processo-seletivo-para-7-vagas-de-professor-substituto-em-diversas-areas-do-conhecimento" title="UNIFAP - AP abre processo seletivo para 7 vagas de professor substituto em diversas áreas do conhecimento" rel="bookmark" style="display:block;">UNIFAP - Universidade Federal do Amapá</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/47776f291a94656f17e6786ac86c0d3a.png" class="lazyload" title="UNIFAP - AP abre processo seletivo para 7 vagas de professor substituto em diversas áreas do conhecimento"></div>
+<div class="cc">AP</div>
+<div class="cd">7 vagas até R$ 8.340,33<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>04/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div id="PA" class="ua"><div class="uf">PARÁ</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ciaba-pa-processo-seletivo-oferece-240-vagas-para-cursos-de-formacao-de-aquaviarios" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ciaba-pa-processo-seletivo-oferece-240-vagas-para-cursos-de-formacao-de-aquaviarios" title="CIABA - PA: Processo seletivo oferece 240 vagas para cursos de formação de aquaviários" rel="bookmark" style="display:block;">CIABA - Centro de Instrução Almirante Braz de Aguiar</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/beeb75028c81e9d534d8ab4a39fd7fc0.png" class="lazyload" title="CIABA - PA: Processo seletivo oferece 240 vagas para cursos de formação de aquaviários"></div>
+<div class="cc">PA</div>
+<div class="cd">240 vagas<br><span>Marinheiro Fluvial de Máquinas, Moço de Máquinas<br><span>Fundamental</span></span>
+</div><div class="ce"><span>18 a<br>29/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/marinha-do-brasil-pa-processo-seletivo-abre-27-vagas-para-pracas-temporarias-em-belem" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/marinha-do-brasil-pa-processo-seletivo-abre-27-vagas-para-pracas-temporarias-em-belem" title="Marinha do Brasil - PA: Processo Seletivo abre 27 vagas para praças temporárias em Belém" rel="bookmark" style="display:block;">Com4ºDN - Comando do 4º Distrito Naval da Marinha do Brasil</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/beeb75028c81e9d534d8ab4a39fd7fc0.png" class="lazyload" title="Marinha do Brasil - PA: Processo Seletivo abre 27 vagas para praças temporárias em Belém"></div>
+<div class="cc">PA</div>
+<div class="cd">27 vagas<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico</span></span>
+</div><div class="ce"><span>03/02/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifpa-pa-abre-selecao-para-professor-substituto-com-remuneracao-de-ate-7740-em-santarem" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifpa-pa-abre-selecao-para-professor-substituto-com-remuneracao-de-ate-7740-em-santarem" title="IFPA - PA abre seleção para professor substituto com remuneração de até R$ 7.740,96 em Santarém" rel="bookmark" style="display:block;">IFPA - Instituto Federal de Educação, Ciência e Tecnologia do Pará</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFPA - PA abre seleção para professor substituto com remuneração de até R$ 7.740,96 em Santarém"></div>
+<div class="cc">PA</div>
+<div class="cd">4 vagas até R$ 7.740,96<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>18/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-castanhal-pa-abre-processo-seletivo-com-725-vagas-para-professores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-castanhal-pa-abre-processo-seletivo-com-725-vagas-para-professores" title="Prefeitura de Castanhal - PA abre processo seletivo com 725 vagas para professores" rel="bookmark" style="display:block;">Prefeitura de Castanhal</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b77436a21d2b53be7ad602ace1d7a7e9.png" class="lazyload" title="Prefeitura de Castanhal - PA abre processo seletivo com 725 vagas para professores"></div>
+<div class="cc">PA</div>
+<div class="cd">725 vagas até R$ 5.161,42<br><span>Professor, Professor bilíngue<br><span>Superior</span></span>
+</div><div class="ce"><span>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-maraba-pa-abre-concurso-publico-para-guarda-municipal" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-maraba-pa-abre-concurso-publico-para-guarda-municipal" title="Prefeitura de Marabá - PA abre concurso público para Guarda Municipal" rel="bookmark" style="display:block;">Prefeitura de Marabá</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c49c2e64bbf7a94ab3ac4cdaf186325d.png" class="lazyload" title="Prefeitura de Marabá - PA abre concurso público para Guarda Municipal"></div>
+<div class="cc">PA</div>
+<div class="cd">60 vagas + 67 vagas CR até R$ 2.076,40<br><span>Guarda Municipal<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>28/12/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/prefeitura-de-maraba-pa" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufopa-pa-retifica-concurso-publico-para-46-vagas-no-magisterio-superior" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufopa-pa-retifica-concurso-publico-para-46-vagas-no-magisterio-superior" title="Ufopa - PA retifica concurso público para 46 vagas no magistério superior" rel="bookmark" style="display:block;">UFOPA - Universidade Federal do Oeste do Pará</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b8b78f124bb6b25ec99968d63a633afb.png" class="lazyload" title="Ufopa - PA retifica concurso público para 46 vagas no magistério superior"></div>
+<div class="cc">PA</div>
+<div class="cd">46 vagas até R$ 13.753,96<br><span>Professor<br><span>Superior</span></span>
+</div><div class="ce"><span>10/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufopa-pa-abre-processo-seletivo-com-25-vagas-para-professores-e-tecnicos-em-sinais" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufopa-pa-abre-processo-seletivo-com-25-vagas-para-professores-e-tecnicos-em-sinais" title="Ufopa - PA abre processo seletivo com 25 vagas para professores e técnicos em sinais" rel="bookmark" style="display:block;">Ufopa - Universidade Federal do Oeste do Pará</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b8b78f124bb6b25ec99968d63a633afb.png" class="lazyload" title="Ufopa - PA abre processo seletivo com 25 vagas para professores e técnicos em sinais"></div>
+<div class="cc">PA</div>
+<div class="cd">25 vagas<br><span>Professor substituto, Profissional Técnico Especializado em Língua de Sinais<br><span>Superior</span></span>
+</div><div class="ce"><span>03/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufpa-pa-abre-selecao-para-bolsista-com-remuneracao-de-1850" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufpa-pa-abre-selecao-para-bolsista-com-remuneracao-de-1850" title="UFPA - PA abre seleção para bolsista com remuneração de R$ 1.850,00" rel="bookmark" style="display:block;">UFPA - Universidade Federal do Pará</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/60e43a2643f587f178f9f5061effb961.png" class="lazyload" title="UFPA - PA abre seleção para bolsista com remuneração de R$ 1.850,00"></div>
+<div class="cc">PA</div>
+<div class="cd">1 vaga até R$ 1.850,00<br><span>Coordenador de Mediação Pedagógica<br><span>Superior</span></span>
+</div><div class="ce"><span>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/unifesspa-pa-adia-abertura-das-inscricoes-para-selecao-de-professores-substitutos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/unifesspa-pa-adia-abertura-das-inscricoes-para-selecao-de-professores-substitutos" title="Unifesspa - PA adia abertura das inscrições para seleção de professores substitutos" rel="bookmark" style="display:block;">Unifesspa - Universidade Federal do Sul e Sudeste do Pará</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d555a56aca54e93f976c3dd7980b6714.png" class="lazyload" title="Unifesspa - PA adia abertura das inscrições para seleção de professores substitutos"></div>
+<div class="cc">PA</div>
+<div class="cd">23 vagas até R$ 8.340,33<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>10/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div id="RO" class="ua"><div class="uf">RONDÔNIA</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifro-ro-abre-processo-seletivo-para-professores-substitutos-em-ji-parana" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifro-ro-abre-processo-seletivo-para-professores-substitutos-em-ji-parana" title="IFRO - RO abre processo seletivo para professores substitutos em Ji-Paraná" rel="bookmark" style="display:block;">IFRO - Instituto Federal de Educação, Ciência e Tecnologia de Rondônia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFRO - RO abre processo seletivo para professores substitutos em Ji-Paraná"></div>
+<div class="cc">RO</div>
+<div class="cd">2 vagas até R$ 8.340,33<br><span>Professor Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>01 a<br>10/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-alta-floresta-doeste-ro-divulga-processo-seletivo-na-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-alta-floresta-doeste-ro-divulga-processo-seletivo-na-educacao" title="Prefeitura de Alta Floresta D&#039;Oeste - RO divulga Processo Seletivo na Educação" rel="bookmark" style="display:block;">Prefeitura de Alta Floresta D'Oeste</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/38727f4da8e6231d7c892fd768766b3b.png" class="lazyload" title="Prefeitura de Alta Floresta D&#039;Oeste - RO divulga Processo Seletivo na Educação"></div>
+<div class="cc">RO</div>
+<div class="cd">28 vagas até R$ 5.130,63<br><span>Vários Cargos<br><span>Fundamental Incompleto / Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-alto-paraiso-ro-abre-processo-seletivo-com-16-vagas-na-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-alto-paraiso-ro-abre-processo-seletivo-com-16-vagas-na-educacao" title="Prefeitura de Alto Paraíso - RO abre processo seletivo com 16 vagas na educação" rel="bookmark" style="display:block;">Prefeitura de Alto Paraíso</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/2aedf002a9b4394bf0eb30f39a3152f8.png" class="lazyload" title="Prefeitura de Alto Paraíso - RO abre processo seletivo com 16 vagas na educação"></div>
+<div class="cc">RO</div>
+<div class="cd">16 vagas<br><span>Vários Cargos<br><span>Fundamental / Superior</span></span>
+</div><div class="ce"><span>04/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-colorado-do-oeste-ro-abre-selecao-com-20-vagas-e-salarios-de-ate-3968" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-colorado-do-oeste-ro-abre-selecao-com-20-vagas-e-salarios-de-ate-3968" title="Prefeitura de Colorado do Oeste - RO abre seleção com 20 vagas e salários de até R$ 3.968,98" rel="bookmark" style="display:block;">Prefeitura de Colorado do Oeste</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/67051be85326206dd8fdf91e417db377.png" class="lazyload" title="Prefeitura de Colorado do Oeste - RO abre seleção com 20 vagas e salários de até R$ 3.968,98"></div>
+<div class="cc">RO</div>
+<div class="cd">20 vagas até R$ 3.968,98<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>30/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-e-camara-de-nova-mamore-ro-prorrogam-inscricoes-do-concurso-unificado-com-87-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-e-camara-de-nova-mamore-ro-prorrogam-inscricoes-do-concurso-unificado-com-87-vagas" title="Prefeitura e Câmara de Nova Mamoré - RO prorrogam inscrições do concurso unificado com 87 vagas" rel="bookmark" style="display:block;">Prefeitura de Nova Mamoré e Câmara de Nova Mamoré</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b3a7846de140f00ea7cbb694b654c7ea.png" class="lazyload" title="Prefeitura e Câmara de Nova Mamoré - RO prorrogam inscrições do concurso unificado com 87 vagas"></div>
+<div class="cc">RO</div>
+<div class="cd">87 vagas<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>21/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-theobroma-ro-abre-processo-seletivo-com-68-vagas-e-salarios-de-ate-5130" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-theobroma-ro-abre-processo-seletivo-com-68-vagas-e-salarios-de-ate-5130" title="Prefeitura de Theobroma - RO abre processo seletivo com 68 vagas e salários de até R$ 5.130,63" rel="bookmark" style="display:block;">Prefeitura de Theobroma</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/ececd616d0c57e0acdb4a3dcce82f3dd.png" class="lazyload" title="Prefeitura de Theobroma - RO abre processo seletivo com 68 vagas e salários de até R$ 5.130,63"></div>
+<div class="cc">RO</div>
+<div class="cd">68 vagas até R$ 5.130,63<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-vilhena-ro-abre-processo-seletivo-com-salarios-de-ate-7500-para-engenheiros-e-tecnicos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-vilhena-ro-abre-processo-seletivo-com-salarios-de-ate-7500-para-engenheiros-e-tecnicos" title="Prefeitura de Vilhena - RO abre processo seletivo com salários de até R$ 7.500,00 para engenheiros e técnicos" rel="bookmark" style="display:block;">Prefeitura de Vilhena</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/aa3d2144299614cca60048de38572cf0.png" class="lazyload" title="Prefeitura de Vilhena - RO abre processo seletivo com salários de até R$ 7.500,00 para engenheiros e técnicos"></div>
+<div class="cc">RO</div>
+<div class="cd">8 vagas até R$ 7.500,00<br><span>Engenheiro Civil, Engenheiro Eletricista, Técnico em Edificações<br><span>Técnico / Superior</span></span>
+</div><div class="ce"><span>15/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div id="RR" class="ua"><div class="uf">RORAIMA</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/agsus-rr-abre-selecao-para-o-projeto-saude-nas-fronteiras-com-salarios-de-ate-17-mil" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/agsus-rr-abre-selecao-para-o-projeto-saude-nas-fronteiras-com-salarios-de-ate-17-mil" title="AgSUS - RR abre seleção para o projeto Saúde nas Fronteiras com salários de até R$ 17 mil" rel="bookmark" style="display:block;">AgSUS - Agência Brasileira de Apoio à Gestão do SUS</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c051a93a0432948b93880b872bfefc2b.png" class="lazyload" title="AgSUS - RR abre seleção para o projeto Saúde nas Fronteiras com salários de até R$ 17 mil"></div>
+<div class="cc">RR</div>
+<div class="cd">12 vagas até R$ 17.348,37<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>30/12/2026 a<br>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/cbmrr-rr-abre-processo-seletivo-com-59-vagas-para-instrutores-e-professores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/cbmrr-rr-abre-processo-seletivo-com-59-vagas-para-instrutores-e-professores" title="CBMRR - RR abre processo seletivo com 59 vagas para instrutores e professores" rel="bookmark" style="display:block;">CBMRR - Corpo de Bombeiros Militar de Roraima</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b20105743959e9d62f30b45c71c811cb.png" class="lazyload" title="CBMRR - RR abre processo seletivo com 59 vagas para instrutores e professores"></div>
+<div class="cc">RR</div>
+<div class="cd">59 vagas até R$ 60,00 por hora-aula<br><span>Instrutor, professor<br><span>Superior</span></span>
+</div><div class="ce"><span>31/12/2026 a<br>13/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifrr-rr-abre-processo-seletivo-para-professores-regentes-de-pos-graduacao-ead" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifrr-rr-abre-processo-seletivo-para-professores-regentes-de-pos-graduacao-ead" title="IFRR - RR abre processo seletivo para professores regentes de pós-graduação EaD" rel="bookmark" style="display:block;">IFRR - Instituto Federal de Educação, Ciência e Tecnologia de Roraima</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFRR - RR abre processo seletivo para professores regentes de pós-graduação EaD"></div>
+<div class="cc">RR</div>
+<div class="cd">20 vagas até R$ 1.850,00<br><span>Professor regente<br><span>Superior</span></span>
+</div><div class="ce"><span>04/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-boa-vista-rr-abre-processo-seletivo-com-1835-vagas-na-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-boa-vista-rr-abre-processo-seletivo-com-1835-vagas-na-educacao" title="Prefeitura de Boa Vista - RR abre processo seletivo com 1.835 vagas na Educação" rel="bookmark" style="display:block;">Prefeitura de Boa Vista</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/de325460b9b29102f2f791315082e3a8.png" class="lazyload" title="Prefeitura de Boa Vista - RR abre processo seletivo com 1.835 vagas na Educação"></div>
+<div class="cc">RR</div>
+<div class="cd">1835 vagas até R$ 5.130,63<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>31/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-joao-da-baliza-rr-abre-selecao-para-52-vagas-na-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-joao-da-baliza-rr-abre-selecao-para-52-vagas-na-educacao" title="Prefeitura de São João da Baliza - RR abre seleção para 52 vagas na educação" rel="bookmark" style="display:block;">Prefeitura de São João da Baliza</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/576f1145750f5aecb79dd6cf3c830013.png" class="lazyload" title="Prefeitura de São João da Baliza - RR abre seleção para 52 vagas na educação"></div>
+<div class="cc">RR</div>
+<div class="cd">52 vagas até R$ 3.847,97<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>04 a<br>15/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/semecd-de-uiramuta-rr-abre-337-vagas-em-processos-seletivos-para-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/semecd-de-uiramuta-rr-abre-337-vagas-em-processos-seletivos-para-educacao" title="SEMECD de Uiramutã - RR abre 337 vagas em processos seletivos para educação" rel="bookmark" style="display:block;">SEMECD - Secretaria Municipal de Educação, Cultura e Desporto</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/71f88d9853eeba5f0c304da308331964.png" class="lazyload" title="SEMECD de Uiramutã - RR abre 337 vagas em processos seletivos para educação"></div>
+<div class="cc">RR</div>
+<div class="cd">337 vagas até R$ 3.847,97<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>30/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uerr-rr-reabre-selecao-com-40-vagas-de-preceptores-para-o-curso-de-medicina" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uerr-rr-reabre-selecao-com-40-vagas-de-preceptores-para-o-curso-de-medicina" title="UERR - RR reabre seleção com 40 vagas de preceptores para o curso de Medicina" rel="bookmark" style="display:block;">UERR - Universidade Estadual de Roraima</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/ff7d7c1aaf8d31f4ded75109f49e67d3.png" class="lazyload" title="UERR - RR reabre seleção com 40 vagas de preceptores para o curso de Medicina"></div>
+<div class="cc">RR</div>
+<div class="cd">40 vagas até R$ 3.000,00<br><span>Preceptor<br><span>Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>22/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div style="padding:10px; margin:0 auto;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2622407619291980" data-ad-slot="4406933812" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div id="TO" class="ua"><div class="uf">TOCANTINS</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifto-to-abre-selecao-com-31-vagas-para-profissionais-de-aee-e-libras" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifto-to-abre-selecao-com-31-vagas-para-profissionais-de-aee-e-libras" title="IFTO - TO abre seleção com 31 vagas para profissionais de AEE e Libras" rel="bookmark" style="display:block;">IFTO - Instituto Federal de Educação, Ciência e Tecnologia do Tocantins</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFTO - TO abre seleção com 31 vagas para profissionais de AEE e Libras"></div>
+<div class="cc">TO</div>
+<div class="cd">31 vagas até R$ 2.825,00<br><span>Vários Cargos<br><span>Técnico / Superior</span></span>
+</div><div class="ce"><span>30/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/policia-civil-do-estado-do-tocantins-pcto-abre-452-vagas-para-nivel-superior" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/policia-civil-do-estado-do-tocantins-pcto-abre-452-vagas-para-nivel-superior" title="Polícia Civil do Estado do Tocantins (PCTO) abre 452 vagas para nível superior" rel="bookmark" style="display:block;">PCTO - Polícia Civil do Estado do Tocantins</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c009172770acb62ee7271f3677f1bc3e.png" class="lazyload" title="Polícia Civil do Estado do Tocantins (PCTO) abre 452 vagas para nível superior"></div>
+<div class="cc">TO</div>
+<div class="cd">452 vagas até R$ 21.901,70<br><span>Oficial Investigador de Polícia Civil, Delegado de Polícia Civil, Perito Oficial de Polícia Civil<br><span>Superior</span></span>
+</div><div class="ce"><span>11/01 a<br>01/02/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-guarai-to-abre-concurso-com-104-vagas-para-professores-de-nivel-superior" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-guarai-to-abre-concurso-com-104-vagas-para-professores-de-nivel-superior" title="Prefeitura de Guaraí - TO abre concurso com 104 vagas para professores de nível superior" rel="bookmark" style="display:block;">Prefeitura de Guaraí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/12e132d5ccf0eed485298138e138c019.png" class="lazyload" title="Prefeitura de Guaraí - TO abre concurso com 104 vagas para professores de nível superior"></div>
+<div class="cc">TO</div>
+<div class="cd">104 vagas até R$ 5.130,00<br><span>Professor de Nível Superior<br><span>Superior</span></span>
+</div><div class="ce"><span>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/semed-de-paraiso-do-tocantins-to-abre-processo-seletivo-com-855-oportunidades-para-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/semed-de-paraiso-do-tocantins-to-abre-processo-seletivo-com-855-oportunidades-para-educacao" title="Semed de Paraíso do Tocantins - TO abre processo seletivo com 855 oportunidades para educação" rel="bookmark" style="display:block;">Semed - Secretaria Municipal de Educação de Paraíso do Tocantins</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/2ee87e4c7783f8d3c49969380f30e886.png" class="lazyload" title="Semed de Paraíso do Tocantins - TO abre processo seletivo com 855 oportunidades para educação"></div>
+<div class="cc">TO</div>
+<div class="cd">516 vagas até R$ 5.130,63<br><span>Professor Nível Superior, Assistente de Apoio Educacional<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>30/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uft-to-abre-processo-seletivo-para-contratacao-de-13-professores-substitutos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uft-to-abre-processo-seletivo-para-contratacao-de-13-professores-substitutos" title="UFT - TO abre processo seletivo para contratação de 13 professores substitutos" rel="bookmark" style="display:block;">UFT - Universidade Federal do Tocantins</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3211e36dbe4937229683a08dad1e5197.png" class="lazyload" title="UFT - TO abre processo seletivo para contratação de 13 professores substitutos"></div>
+<div class="cc">TO</div>
+<div class="cd">13 vagas<br><span>Professor Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>11 a<br>21/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/unirg-to-abre-processo-seletivo-com-22-vagas-e-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/unirg-to-abre-processo-seletivo-com-22-vagas-e-cadastro-de-reserva" title="UnirG - TO abre processo seletivo com 22 vagas e cadastro de reserva" rel="bookmark" style="display:block;">UnirG - Fundação Universidade de Gurupi</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/29574fcfd865c02b0dad86b0953ff0bc.png" class="lazyload" title="UnirG - TO abre processo seletivo com 22 vagas e cadastro de reserva"></div>
+<div class="cc">TO</div>
+<div class="cd">22 vagas até R$ 4.375,19<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>03/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/unitins-to-abre-processo-seletivo-para-professores-regentes-com-bolsas-de-1850" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/unitins-to-abre-processo-seletivo-para-professores-regentes-com-bolsas-de-1850" title="Unitins - TO abre processo seletivo para professores regentes com bolsas de R$ 1.850,00" rel="bookmark" style="display:block;">Unitins - Universidade Estadual do Tocantins</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/751011b3985b5b5ab42129fc229833b7.png" class="lazyload" title="Unitins - TO abre processo seletivo para professores regentes com bolsas de R$ 1.850,00"></div>
+<div class="cc">TO</div>
+<div class="cd">Vagas até R$ 1.850,00<br><span>Professor regente<br><span>Superior</span></span>
+</div><div class="ce"><span>06 a<br>20/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+
+    <p style="text-align:center; margin:0; padding:20px 0 0 0; font-family:Inter; font-size:14px; font-weight:bold; color:#205c98;">
+        VISITE PERIODICAMENTE -
+        ATUALIZAÇÃO DIÁRIA!!!</p>
+    <p style="text-align:center; margin:0; padding:16px 0 16px 0; font-family:Inter; font-size:12px; font-weight:bold; color:#205c98;">
+        Muito obrigado por
+        visitar nosso site, esperamos que goste do nosso trabalho.<br/>Se você gostou de nossa página tecle Ctrl+D e
+        adicione aos seus favoritos.<br/>Sua visita é muito importante e sempre bem-vinda.</p>
+    <div class="ads30"><div class="ads31"><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="9825760010"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></div>
+
+</div>    </div>
+    <div id="lateral">
+        <div id="lateralnoticias">
+            <ul id="lista_lateral_noticias" class="lateral_social">
+                <li><a href="https://www.pciconcursos.com.br/noticias/banco-central-do-brasil-abre-concurso-com-50-vagas-para-tecnico"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/a48b88055b7a0fb56c00c47aa0db50d9.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Banco Central do Brasil abre concurso com 50 vagas para Técnico</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/banco-central-do-brasil-abre-concurso-com-100-vagas-de-auditor-no-df-rj-e-sp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/a48b88055b7a0fb56c00c47aa0db50d9.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Banco Central do Brasil abre concurso com 100 vagas de Auditor no DF, RJ e SP</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/anpd-abre-concurso-com-50-vagas-de-especialista-e-salario-de-17726"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/a0eed74115e70645fca7104660d62c16.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>ANPD abre concurso com 50 vagas de especialista e salário de R$ 17.726,42</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/receita-federal-do-brasil-concurso-abre-146-vagas-para-auditor-e-analista-com-salarios-de-ate-22921"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/5d2e10b5f732a593f1274ad386e02565.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Receita Federal do Brasil - Concurso abre 146 vagas para Auditor e Analista com salários de até R$ 22.921,71</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-itu-sp-abre-concurso-com-94-vagas-e-salarios-de-ate-18847"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/1a3617e171be57f353d8684977ead4c9.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Itu - SP abre concurso com 94 vagas e salários de até R$ 18.847,36</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/coren-sp-abre-concurso-com-76-vagas-e-salarios-de-ate-10692"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/491e013d0c8795de9ed959ed580eeeda.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Coren - SP abre concurso com 76 vagas e salários de até R$ 10.692,00</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-osasco-sp-abre-concurso-com-107-vagas-e-salarios-de-ate-8856"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/c8a0ec3785d51f319eec995034b2f6d5.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Osasco - SP abre concurso com 107 vagas e salários de até R$ 8.856,70</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/seduc-sp-concurso-publico-oferece-5000-vagas-para-professores-de-ensino-fundamental-e-medio"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/573a0243bc5092432c10ac9acd0491d3.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Seduc-SP - Concurso Público oferece 5.000 vagas para professores de Ensino Fundamental e Médio</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-campinas-sp-abre-100-vagas-para-guarda-municipal-de-3-classe"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/3f099c6633d7fa72becc48d618002f02.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Campinas - SP abre 100 vagas para Guarda Municipal de 3ª Classe</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-jandira-sp-abre-quatro-concursos-com-1380-vagas-e-salarios-de-ate-12-mil"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/f5e9eb16c240b995b5320a329f9c8af9.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Jandira - SP abre quatro concursos com 1.380 vagas e salários de até R$ 12 mil</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/pm-sp-edital-de-concurso-publico-oferece-2000-vagas-para-aluno-soldado"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/6a2e53de62a64be38dba49d6b7bddcbc.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>PM - SP: Edital de concurso público oferece 2.000 vagas para Aluno-Soldado</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-paraguacu-mg-abre-concurso-publico-com-salarios-de-ate-20128"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/13827fa35802c6059f23529f9d6562aa.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Paraguaçu - MG abre concurso público com salários de até R$ 20.128,27</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-santa-luzia-mg-abre-concurso-publico-com-salarios-de-ate-8628"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/235304f35049dd093385cd614f9c28c0.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Santa Luzia - MG abre concurso público com salários de até R$ 8.628,87</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-corumbaiba-go-abre-concurso-publico-com-838-vagas-no-total"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/18a7271bb633333effc645a0dcee5a41.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Corumbaíba - GO abre concurso público com 838 vagas no total</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-barra-do-garcas-mt-abre-concurso-publico-com-vagas-na-educacao"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/ede76f09deee498de90d61b068074f94.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Barra do Garças - MT abre concurso público com vagas na educação</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/policia-civil-do-estado-do-acre-pcac-e-sead-ac-abrem-concurso-publico-com-salarios-de-ate-19505"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/9b2c82c37fae0d015dedb46c6b92fab7.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Polícia Civil do Estado do Acre (PCAC) e SEAD - AC abrem concurso público com salários de até R$ 19.505,66</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/concurso-da-sead-ma-com-446-vagas-e-suspenso-pelo-tce-ma"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/b93324bf0aa21947a0f041edbcf26bff.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Concurso da SEAD - MA com 446 vagas é suspenso pelo TCE-MA</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/crc-pe-abre-concurso-publico-com-vagas-para-niveis-medio-e-superior-em-recife"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/d9ef59f2fad7201096b0b64449ca7a98.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>CRC-PE abre concurso público com vagas para níveis médio e superior em Recife</a></li>
+            </ul>
+        </div>
+    </div>
+    <div id="footer">
+        <div>
+            <div class="footer-politica-de-privacidade"><a href="https://www.pciconcursos.com.br/politica-de-privacidade">Política de
+                    Privacidade e Cancelamento</a></div>
+            <div class="footer-copyright">2000-2026 PCI Concursos ®</div>
+            <div class="footer-redes-sociais">
+                <a target="_blank" href="https://t.me/pciconcursos" style="background-color:#0088cc;"
+                   title="Telegram"><i class="fas fa-paper-plane" style="font-size:12px;"></i></a>
+                <a target="_blank" href="https://www.facebook.com/pciconcursos" style="background-color:#3b5998;"
+                   title="Facebook"><i class="fab fa-facebook-f" style="font-size:18px;"></i></a>
+                <a target="_blank" href="https://www.linkedin.com/company/pciconcursos/posts/"
+                   style="background-color:#0077B5;" title="Linkedin"><i class="fab fa-linkedin-in"
+                                                                         style="font-size:18px;"></i></a>
+                <a target="_blank" href="https://x.com/pciconcursos" style="background-color:#000000;" title="X"><i
+                            class="fab fa-x-twitter" style="font-size:16px;"></i></a>
+                <a target="_blank" href="https://www.instagram.com/pciconcursos_oficial"
+                   style="background-color:#C13584;" title="Instagram"><i class="fab fa-instagram"
+                                                                          style="font-size:18px; margin-top:1px;"></i></a>
+            </div>
+            <div id="lgpd" style="display:none;"></div>
+        </div>
+    </div>
+</div>
+<script src="https://www.pciconcursos.com.br/js/jquery.slicknav.min.js"></script>
+<script src="https://www.pciconcursos.com.br/js/js.cookie.min.js"></script>
+<script src="https://www.pciconcursos.com.br/js/site.js?31998384"></script>
+<script src="https://www.pciconcursos.com.br/js/popper.min.js"></script>
+<script src="https://www.pciconcursos.com.br/js/bootstrap.js"></script>
+<script src="https://www.pciconcursos.com.br/js/concursos.js?31998384"></script>
+<script src="https://www.pciconcursos.com.br/js/mapasvg.js?31998384"></script>
+
+<script>if ('serviceWorker' in navigator && location.hostname === 'www.pciconcursos.com.br') { navigator.serviceWorker.register('/sw.js').catch(() => {}); }</script>
+<script src="https://www.pciconcursos.com.br/js/lazy.js" defer></script>
+<script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2622407619291980" crossorigin="anonymous" defer></script>
+<script src="https://www.googletagmanager.com/gtag/js?id=G-ELMBY7KMP0" defer></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-ELMBY7KMP0');
+</script></body>
+</html>

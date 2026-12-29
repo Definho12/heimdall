@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="pt-br" itemscope itemtype="https://schema.org/WebPage">
+<head>
+    <meta charset="utf-8">
+    <title>PCI Concursos</title>
+            <meta name="description" content="Concursos Públicos com inscrições abertas e previstas, empregos, estágios, provas, simulados e apostilas preparatórias.">
+                    <meta name="keywords" content="concursos, concurso, concursos publicos, empregos, estagios, curriculo, apostila">
+                        <meta name="robots" content="index,follow,noarchive">
+                <meta name="viewport" content="width=device-width">
+                <meta name="theme-color" content="#205c98">
+        <meta name="msapplication-TileColor" content="#205c98">
+        <meta name="msapplication-TileImage" content="https://www.pciconcursos.com.br/logo.png">
+                <meta itemprop="name" content="PCI Concursos">
+        <meta itemprop="description" content="Concursos Públicos com inscrições abertas e previstas, empregos, estágios, provas, simulados e apostilas preparatórias.">
+        <meta itemprop="image" content="https://www.pciconcursos.com.br/img/imgsocial_pci.png">
+                    <meta itemprop="url" content="https://www.pciconcursos.com.br/concursos/nordeste/">
+                <meta property="og:type" content="webpage">
+        <meta property="og:title" content="PCI Concursos">
+        <meta property="og:site_name" content="PCI Concursos">
+                    <meta property="og:url" content="https://www.pciconcursos.com.br/concursos/nordeste/">
+                <meta property="og:description" content="Concursos Públicos com inscrições abertas e previstas, empregos, estágios, provas, simulados e apostilas preparatórias.">
+                    <meta property="fb:app_id" content="211905988988008">
+                <meta property="fb:pages" content="115036158551264">
+        <meta property="og:locale" content="pt_BR">
+        <meta property="og:image" content="https://www.pciconcursos.com.br/img/imgsocial_pci.png">
+                    <meta property="article:publisher" content="https://www.facebook.com/pciconcursos">
+                <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#205c98">
+    <meta name="apple-mobile-web-app-title" content="PCI Concursos">
+            <link rel="apple-touch-icon" href="https://www.pciconcursos.com.br/logo.png">
+                <link rel="search" type="application/opensearchdescription+xml" title="PCI Concursos"
+              href="https://www.pciconcursos.com.br/pesquisa.xml">
+                <link rel="manifest" href="https://www.pciconcursos.com.br/manifest.json">
+                <link rel="icon" href="https://www.pciconcursos.com.br/favicon.ico">
+                <link rel="canonical" href="https://www.pciconcursos.com.br/concursos/nordeste/">
+        <base target="_top">
+<link rel="dns-prefetch" href="https://cdn.pci.app.br">
+<link rel="preconnect" href="https://cdn.pci.app.br">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/bootstrap.css?31998384">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/custom.css?31998384?31998384">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/all.min.css?31998384">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/slicknav.min.css?31998384">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/site.css?31998384?31998384">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/concursos.css?31998384?31998384">
+<script src="https://www.pciconcursos.com.br/js/jquery.js"></script>
+</head>
+<body>
+<div id="menu_nav"></div>
+
+<div id="center">
+    <div id="g-login">
+    <div class="header-bar">
+                    <i class="fab fa-google google-icon"></i>
+            <span id="btn-login" class="login-btn">Entrar com Google</span>
+            </div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const btnLogin = document.getElementById('btn-login');
+        if (btnLogin) {
+            btnLogin.addEventListener('click', function () {
+                fazerLogin();
+            });
+        }
+        const btnLogout = document.getElementById('btn-logout');
+        if (btnLogout) {
+            btnLogout.addEventListener('click', function () {
+                fazerLogout();
+            });
+        }
+    });
+
+    function fazerLogin() {
+        fetch('/google-auth-api?action=getAuthUrl')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.open(data.authUrl, 'googleLogin', 'width=500,height=600');
+                    const verificar = setInterval(() => {
+                        fetch('/google-auth-api?action=checkLogin')
+                            .then(r => r.json())
+                            .then(resultado => {
+                                if (resultado.success && resultado.logged_in) {
+                                    clearInterval(verificar);
+                                    window.location.reload();
+                                }
+                            });
+                    }, 3000);
+                    setTimeout(() => clearInterval(verificar), 300000);
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+            });
+    }
+
+    function fazerLogout() {
+        fetch('/google-auth-api?action=logout')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.reload();
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+            });
+    }
+</script>    <div id="header">
+        <h1 id="logo"><a href="https://www.pciconcursos.com.br/"><img src="https://www.pciconcursos.com.br/img/pcitopo.svg" alt="PCI Concursos"
+                                                       title="PCI Concursos" width="150" height="81"></a></h1>
+        <nav id="menu-topo">
+            <ul>
+                <li class="live"><a href="https://www.pciconcursos.com.br/concursos/"><span class="num">56.945</span> vagas em concursos</a></li>
+                <li><a href="https://www.pciconcursos.com.br/apostilas/">apostilas</a></li>
+                <li><a href="https://www.pciconcursos.com.br/noticias/">notícias</a></li>
+                <li><a href="https://www.pciconcursos.com.br/provas/"><span class="num">267.209</span> provas</a></li>
+                <li><a href="https://www.pciconcursos.com.br/contato/">contato</a></li>
+                <li class="wide-only"><a href="https://www.pciconcursos.com.br/colaborar/">colaborar</a></li>
+                <li class="wide-only"><a href="https://www.pciconcursos.com.br/mcp">MCP</a></li>
+            </ul>
+        </nav>
+    </div>
+
+
+    <nav id="menu">
+        <ul id="menu_lateral">
+            <li class="pginicial"><a href="https://www.pciconcursos.com.br/" class="m_paginainicial"><i class="menu-i fas fa-home"></i>Página
+                    Inicial</a></li>
+            <li><a href="https://www.pciconcursos.com.br/apostilas/" class="m_apostilas"><i
+                            class="menu-i fas fa-book"></i>Apostilas</a></li>
+            <li><a href="https://www.pciconcursos.com.br/noticias/" class="m_noticias"><i class="menu-i fas fa-newspaper"></i>Notícias</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/" class="m_concursos"><i class="menu-i fa-kit fa-i-br"></i>Concursos</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/nacional/" class="m_nacional"><i class="menu-i fas fa-flag"></i>Nacional</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/sudeste/" class="m_sudeste"><i
+                            class="menu-i fa-kit fa-i-sudeste"></i>Sudeste</a></li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/sul/" class="m_sul"><i class="menu-i fa-kit fa-i-sul"></i>Sul</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/norte/" class="m_norte"><i class="menu-i fa-kit fa-i-norte"></i>Norte</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/nordeste/" class="m_nordeste"><i
+                            class="menu-i fa-kit fa-i-nordeste"></i>Nordeste</a></li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/" class="m_centrooeste"><i
+                            class="menu-i fa-kit fa-i-centrooeste"></i>Centro-Oeste</a></li>
+            <li><a href="https://www.pciconcursos.com.br/ultimas/" class="m_ultimas"><i class="menu-i fas fa-clock"></i>Últimas</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/mcp" class="m_mcp"><i class="menu-i fas menu-i-mcp"></i>MCP e GPT</a></li>
+            <li><a href="https://www.pciconcursos.com.br/professores/" class="m_professores"><i
+                            class="menu-i fas fa-chalkboard-teacher"></i>Professores</a></li>
+            <li><a href="https://www.pciconcursos.com.br/cargos/" class="m_cargos"><i class="menu-i fas fa-briefcase"></i>Cargos</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/cidades/" class="m_cidades"><i class="menu-i fas fa-city"></i>Cidades</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/vagas/" class="m_vagas"><i class="menu-i fas fa-user-friends"></i>Vagas</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/mapa" class="m_mapa"><i class="menu-i fas fa-map-marked-alt"></i>Mapa</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/simulados/" class="m_simulados"><i
+                            class="menu-i fas fa-tasks"></i>Simulados</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/provas/" class="m_provas"><i class="menu-i fas fa-file-alt"></i>Provas</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/organizadoras/" class="m_organizadoras"><i class="menu-i fas fa-building"></i>Organizadoras</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/colaborar/" class="m_colaborar"><i class="menu-i fas fa-handshake"></i>Colaborar</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/contato/" class="m_contato"><i class="menu-i fas fa-envelope"></i>Contato</a>
+            </li>
+        </ul>
+    </nav>
+    <div id="conteudo">
+        <h1>Concursos Abertos - Nordeste</h1>
+<div style="position: relative;">
+    <div style="position: absolute; right:0; top:-45px;"><div class="sharelink"><a href="#" onclick="shareLink(&quot;Concursos Abertos - Nordeste&quot;, &quot;&quot;, &quot;https://www.pciconcursos.com.br/concursos/nordeste&quot;); return false;" rel="nofollow"><i class="fa-light fa-share-nodes"></i> </a></div></div>
+</div>
+<div id="btn-concursos" style="width:600px; margin:0 auto;">
+    <div style="float:left; width:200px; text-align:center; padding-left:20px;">
+        <ul>
+            <li><object id="svg-mapa-objeto" data="https://www.pciconcursos.com.br/img/regioes.svg" type="image/svg+xml" width="90" height="90"></object></li>
+            <li><abbr class="updated">29/12/2026</abbr></li>
+            <li style="padding:4px 0 6px 0;">Atualizado diariamente</li>
+        </ul>
+    </div>
+    <div style="float:left; width:400px;">
+        <div class="container text-center my-3">
+            <ul class="nav justify-content-center flex-wrap">
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/colaborar/">
+                        <i class="far fa-plus-circle"></i> Informar concurso
+                    </a>
+                </li>
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/ultimas/">
+                        <i class="far fa-clock"></i> Últimas atualizações
+                    </a>
+                </li>
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/concursos/cidades">
+                        <i class="far fa-map-marker-alt"></i> Localizar por cidade
+                    </a>
+                </li>
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/cargos/">
+                        <i class="far fa-briefcase"></i> Pesquisar por cargo
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div style="clear:both;"></div>
+<div class="container my-0">
+    <form method="get" action="https://www.pciconcursos.com.br/pesquisa/" target="_top">
+        <div class="row justify-content-center">
+            <div class="col-10 col-md-6">
+                <div class="input-group">
+                    <input type="text" name="p" value="" class="form-control border-pci" placeholder="Digite sua pesquisa" maxlength="255">
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-outline-pci"> <i class="fas fa-search"></i> Pesquisar </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div id="concursos">
+    <div class="ads_mobi"><div style="width:320px; height:100px; margin:25px auto 0 auto;"><ins class="adsbygoogle" style="display:inline-block;width:320px;height:100px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="1797634041"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></div>
+<div class="ads10"><div class="ads11"><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="9825760010"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><div class="ads12"><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="9825760010"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></div>
+
+    <ul class="ul_estados"><li><a href="https://www.pciconcursos.com.br/concursos/norte/#AC">AC</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#AL">AL</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#AM">AM</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#AP">AP</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#BA">BA</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#CE">CE</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#DF">DF</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#ES">ES</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#GO">GO</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#MA">MA</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#MG">MG</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#MS">MS</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#MT">MT</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#PA">PA</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#PB">PB</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#PE">PE</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#PI">PI</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sul/#PR">PR</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#RJ">RJ</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#RN">RN</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#RO">RO</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#RR">RR</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sul/#RS">RS</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sul/#SC">SC</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#SE">SE</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#SP">SP</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#TO">TO</a></li></ul>
+    <h2>REGIÃO NORDESTE</h2><div id="AL" class="ua"><div class="uf">ALAGOAS</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-canapi-al-abre-concurso-publico-com-134-vagas-e-salarios-de-ate-3493" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-canapi-al-abre-concurso-publico-com-134-vagas-e-salarios-de-ate-3493" title="Prefeitura de Canapi - AL abre concurso público com 134 vagas e salários de até R$ 3.493,71" rel="bookmark" style="display:block;">Prefeitura de Canapi</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a9e228709a2a4343b02b7a56100713d9.png" class="lazyload" title="Prefeitura de Canapi - AL abre concurso público com 134 vagas e salários de até R$ 3.493,71"></div>
+<div class="cc">AL</div>
+<div class="cd">134 vagas até R$ 3.493,71<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>11/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-miguel-dos-milagres-al-retifica-concurso-publico-para-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-miguel-dos-milagres-al-retifica-concurso-publico-para-diversos-cargos" title="Prefeitura de São Miguel dos Milagres - AL retifica concurso público para diversos cargos" rel="bookmark" style="display:block;">Prefeitura de São Miguel dos Milagres</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6946ef23b2d9104f3c9cfe344b86ded3.png" class="lazyload" title="Prefeitura de São Miguel dos Milagres - AL retifica concurso público para diversos cargos"></div>
+<div class="cc">AL</div>
+<div class="cd">231 vagas até R$ 10.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>23/12/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/prefeitura-de-sao-miguel-dos-milagres-al" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/semed-de-rio-largo-al-abre-selecao-para-auxiliar-e-apoio-escolar" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/semed-de-rio-largo-al-abre-selecao-para-auxiliar-e-apoio-escolar" title="SEMED de Rio Largo - AL abre seleção para auxiliar e apoio escolar" rel="bookmark" style="display:block;">SEMED - Secretaria Municipal de Educação de Rio Largo</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/185f3a60230ef174aeeea5b261497cbb.png" class="lazyload" title="SEMED de Rio Largo - AL abre seleção para auxiliar e apoio escolar"></div>
+<div class="cc">AL</div>
+<div class="cd">Cadastro reserva até R$ 1.745,00<br><span>Auxiliar de Sala de Aula, Profissional de Apoio Escolar<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>04 a<br>05/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div id="BA" class="ua"><div class="uf">BAHIA</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-simoes-filho-ba-abre-concurso-com-salarios-de-ate-3844" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-simoes-filho-ba-abre-concurso-com-salarios-de-ate-3844" title="Câmara de Simões Filho - BA abre concurso com salários de até R$ 3.844,79" rel="bookmark" style="display:block;">Câmara de Simões Filho</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/7acc7ea0a92664deb8c11facc24c6c4d.png" class="lazyload" title="Câmara de Simões Filho - BA abre concurso com salários de até R$ 3.844,79"></div>
+<div class="cc">BA</div>
+<div class="cd">3 vagas até R$ 3.844,79<br><span>Analista Legislativo, Auditor de Controle Interno, Assistente Legislativo<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>14/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/marinha-do-brasil-com2-dn-abre-selecao-com-65-vagas-para-pracas-temporarios-na-ba-e-se" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/marinha-do-brasil-com2-dn-abre-selecao-com-65-vagas-para-pracas-temporarios-na-ba-e-se" title="Marinha do Brasil - Com2ºDN abre seleção com 65 vagas para praças temporários na BA e SE" rel="bookmark" style="display:block;">Com2ºDN - Comando do 2º Distrito Naval</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/beeb75028c81e9d534d8ab4a39fd7fc0.png" class="lazyload" title="Marinha do Brasil - Com2ºDN abre seleção com 65 vagas para praças temporários na BA e SE"></div>
+<div class="cc">BA</div>
+<div class="cd">65 vagas<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico</span></span>
+</div><div class="ce"><span>03/02/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/marinha-do-brasil-2-distrito-naval-prorroga-inscricoes-para-24-vagas-de-oficiais-temporarios-na-bahia" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/marinha-do-brasil-2-distrito-naval-prorroga-inscricoes-para-24-vagas-de-oficiais-temporarios-na-bahia" title="Marinha do Brasil - 2º Distrito Naval prorroga inscrições para 24 vagas de oficiais temporários na Bahia" rel="bookmark" style="display:block;">Comando do 2º Distrito Naval da Marinha do Brasil</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/beeb75028c81e9d534d8ab4a39fd7fc0.png" class="lazyload" title="Marinha do Brasil - 2º Distrito Naval prorroga inscrições para 24 vagas de oficiais temporários na Bahia"></div>
+<div class="cc">BA</div>
+<div class="cd">24 vagas<br><span>Oficiais Temporários<br><span>Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>11/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/cref13-ba-ba-abre-concurso-publico-com-vagas-de-nivel-superior-em-salvador" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/cref13-ba-ba-abre-concurso-publico-com-vagas-de-nivel-superior-em-salvador" title="CREF13/BA - BA abre concurso público com vagas de nível superior em Salvador" rel="bookmark" style="display:block;">CREF13/BA - Conselho Regional de Educação Física da 13ª Região do Estado da Bahia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/8d53e2143f56bc0a12cad5bdfb493fbb.png" class="lazyload" title="CREF13/BA - BA abre concurso público com vagas de nível superior em Salvador"></div>
+<div class="cc">BA</div>
+<div class="cd">4 vagas + 25 vagas de CR até R$ 3.851,00<br><span>Advogado, Agente de Orientação e Fiscalização, Assistente Financeiro<br><span>Superior</span></span>
+</div><div class="ce"><span>04/01 a<br>11/02/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/fundacao-hospitalar-de-wenceslau-guimaraes-ba-abre-54-vagas-para-diversas-areas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/fundacao-hospitalar-de-wenceslau-guimaraes-ba-abre-54-vagas-para-diversas-areas" title="Fundação Hospitalar de Wenceslau Guimarães - BA abre 54 vagas para diversas áreas" rel="bookmark" style="display:block;">Fundação Hospitalar do Município de Wenceslau Guimarães</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1f03d67b96f1630f6d354a071cf0c97f.png" class="lazyload" title="Fundação Hospitalar de Wenceslau Guimarães - BA abre 54 vagas para diversas áreas"></div>
+<div class="cc">BA</div>
+<div class="cd">54 vagas até R$ 3.886,36<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>11 a<br>12/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/if-baiano-ba-abre-selecao-para-bolsistas-em-curso-de-apoio-escolar-e-educacao-inclusiva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/if-baiano-ba-abre-selecao-para-bolsistas-em-curso-de-apoio-escolar-e-educacao-inclusiva" title="IF Baiano - BA abre seleção para bolsistas em curso de Apoio Escolar e Educação Inclusiva" rel="bookmark" style="display:block;">IF Baiano - Instituto Federal de Educação, Ciência e Tecnologia Baiano</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IF Baiano - BA abre seleção para bolsistas em curso de Apoio Escolar e Educação Inclusiva"></div>
+<div class="cc">BA</div>
+<div class="cd">Vagas até R$ 50,00 por hora-aula<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>15/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/if-baiano-ba-abre-selecao-para-professores-substitutos-em-bom-jesus-da-lapa" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/if-baiano-ba-abre-selecao-para-professores-substitutos-em-bom-jesus-da-lapa" title="IF Baiano - BA abre seleção para professores substitutos em Bom Jesus da Lapa" rel="bookmark" style="display:block;">IF Baiano - Instituto Federal de Educação, Ciência e Tecnologia Baiano</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IF Baiano - BA abre seleção para professores substitutos em Bom Jesus da Lapa"></div>
+<div class="cc">BA</div>
+<div class="cd">2 vagas até R$ 8.340,33<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>10/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/if-baiano-ba-abre-selecao-para-bolsistas-em-curso-de-educacao-especial-em-remanso" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/if-baiano-ba-abre-selecao-para-bolsistas-em-curso-de-educacao-especial-em-remanso" title="IF Baiano - BA abre seleção para bolsistas em curso de educação especial em Remanso" rel="bookmark" style="display:block;">IF Baiano - Instituto Federal de Educação, Ciência e Tecnologia Baiano</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IF Baiano - BA abre seleção para bolsistas em curso de educação especial em Remanso"></div>
+<div class="cc">BA</div>
+<div class="cd">Vagas até R$ 50,00 por hora-aula<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>04/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/pge-ba-abre-concurso-publico-com-20-vagas-para-procurador-do-estado" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/pge-ba-abre-concurso-publico-com-20-vagas-para-procurador-do-estado" title="PGE - BA abre concurso público com 20 vagas para Procurador do Estado" rel="bookmark" style="display:block;">PGE - Procuradoria Geral do Estado da Bahia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/26acd0f646e066d9873fd090dfd91984.png" class="lazyload" title="PGE - BA abre concurso público com 20 vagas para Procurador do Estado"></div>
+<div class="cc">BA</div>
+<div class="cd">20 vagas até R$ 11.256,87<br><span>Procurador do Estado<br><span>Superior</span></span>
+</div><div class="ce"><span>11/01 a<br>19/02/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/pge-ba-abre-concurso-publico-com-115-vagas-de-niveis-medio-e-superior" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/pge-ba-abre-concurso-publico-com-115-vagas-de-niveis-medio-e-superior" title="PGE - BA abre concurso público com 115 vagas de níveis médio e superior" rel="bookmark" style="display:block;">PGE - Procuradoria Geral do Estado da Bahia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/26acd0f646e066d9873fd090dfd91984.png" class="lazyload" title="PGE - BA abre concurso público com 115 vagas de níveis médio e superior"></div>
+<div class="cc">BA</div>
+<div class="cd">115 vagas até R$ 5.534,14<br><span>Analista de Procuradoria, Assistente de Procuradoria<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>11/01 a<br>19/02/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-itororo-ba-abre-concurso-publico-com-62-vagas-para-professores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-itororo-ba-abre-concurso-publico-com-62-vagas-para-professores" title="Prefeitura de Itororó - BA abre concurso público com 62 vagas para professores" rel="bookmark" style="display:block;">Prefeitura de Itororó</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d1909015d0f43238cae006a3b6e02833.png" class="lazyload" title="Prefeitura de Itororó - BA abre concurso público com 62 vagas para professores"></div>
+<div class="cc">BA</div>
+<div class="cd">62 vagas até R$ 3.591,45<br><span>Professor<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>03/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-riachao-das-neves-ba-abre-selecao-para-9-vagas-e-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-riachao-das-neves-ba-abre-selecao-para-9-vagas-e-cadastro-de-reserva" title="Prefeitura de Riachão das Neves - BA abre seleção para 9 vagas e cadastro de reserva" rel="bookmark" style="display:block;">Prefeitura de Riachão das Neves</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c7e780bcfb31956cdbebd5463d00017e.png" class="lazyload" title="Prefeitura de Riachão das Neves - BA abre seleção para 9 vagas e cadastro de reserva"></div>
+<div class="cc">BA</div>
+<div class="cd">9 vagas até R$ 3.242,00<br><span>Agente Comunitário de Saúde, Agente de Combate às Endemias<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>10/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-santo-estevao-ba-abre-selecao-com-167-vagas-temporarias-via-reda" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-santo-estevao-ba-abre-selecao-com-167-vagas-temporarias-via-reda" title="Prefeitura de Santo Estêvão - BA abre seleção com 167 vagas temporárias via REDA" rel="bookmark" style="display:block;">Prefeitura de Santo Estêvão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/20857a36a5a0e233e988a209ccfd7c71.png" class="lazyload" title="Prefeitura de Santo Estêvão - BA abre seleção com 167 vagas temporárias via REDA"></div>
+<div class="cc">BA</div>
+<div class="cd">167 vagas até R$ 3.022,73<br><span>Vários Cargos<br><span>Fundamental Incompleto / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>03/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-serrinha-ba-abre-concurso-publico-com-180-vagas-imediatas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-serrinha-ba-abre-concurso-publico-com-180-vagas-imediatas" title="Prefeitura de Serrinha - BA abre concurso público com 180 vagas imediatas" rel="bookmark" style="display:block;">Prefeitura de Serrinha</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fe2558eabb37b3387fc5db1c0c4e87ff.png" class="lazyload" title="Prefeitura de Serrinha - BA abre concurso público com 180 vagas imediatas"></div>
+<div class="cc">BA</div>
+<div class="cd">180 vagas até R$ 6.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>11/01 a<br>28/02/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-tanquinho-ba-abre-concurso-publico-com-vagas-para-guarda-civil-municipal" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-tanquinho-ba-abre-concurso-publico-com-vagas-para-guarda-civil-municipal" title="Prefeitura de Tanquinho - BA abre concurso público com vagas para Guarda Civil Municipal" rel="bookmark" style="display:block;">Prefeitura de Tanquinho</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3b009789b51e08e701242e783b9e9f56.png" class="lazyload" title="Prefeitura de Tanquinho - BA abre concurso público com vagas para Guarda Civil Municipal"></div>
+<div class="cc">BA</div>
+<div class="cd">15 vagas até R$ 1.669,63<br><span>Guarda Civil Municipal<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>04/02/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-wenceslau-guimaraes-ba-abre-377-vagas-em-diversas-areas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-wenceslau-guimaraes-ba-abre-377-vagas-em-diversas-areas" title="Prefeitura de Wenceslau Guimarães - BA abre 377 vagas em diversas áreas" rel="bookmark" style="display:block;">Prefeitura de Wenceslau Guimarães</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1f03d67b96f1630f6d354a071cf0c97f.png" class="lazyload" title="Prefeitura de Wenceslau Guimarães - BA abre 377 vagas em diversas áreas"></div>
+<div class="cc">BA</div>
+<div class="cd">377 vagas até R$ 2.770,38<br><span>Vários Cargos<br><span>Alfabetizado / Fundamental Incompleto / Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>11 a<br>12/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uesc-ba-abre-processos-seletivos-com-6-vagas-para-professor-bolsista" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uesc-ba-abre-processos-seletivos-com-6-vagas-para-professor-bolsista" title="UESC - BA abre processos seletivos com 6 vagas para professor bolsista" rel="bookmark" style="display:block;">UESC - Universidade Estadual de Santa Cruz</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/ec3e9356d54a1711ae0248d9fe68eb2e.png" class="lazyload" title="UESC - BA abre processos seletivos com 6 vagas para professor bolsista"></div>
+<div class="cc">BA</div>
+<div class="cd">6 vagas até R$ 3.600,00<br><span>Professor, Professor formador<br><span>Superior</span></span>
+</div><div class="ce"><span>04 a<br>15/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uesc-ba-abre-selecao-para-professores-regentes-em-curso-de-licenciatura-em-matematica-ead" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uesc-ba-abre-selecao-para-professores-regentes-em-curso-de-licenciatura-em-matematica-ead" title="UESC - BA abre seleção para professores regentes em curso de Licenciatura em Matemática EAD" rel="bookmark" style="display:block;">UESC - Universidade Estadual de Santa Cruz</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/ec3e9356d54a1711ae0248d9fe68eb2e.png" class="lazyload" title="UESC - BA abre seleção para professores regentes em curso de Licenciatura em Matemática EAD"></div>
+<div class="cc">BA</div>
+<div class="cd">Vagas até R$ 1.850,00<br><span>Professor Regente<br><span>Superior</span></span>
+</div><div class="ce"><span>04 a<br>18/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div style="padding:10px; margin:0 auto;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2622407619291980" data-ad-slot="4406933812" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div id="CE" class="ua"><div class="uf">CEARÁ</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-banabuiu-ce-reabre-inscricoes-de-concurso-publico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-banabuiu-ce-reabre-inscricoes-de-concurso-publico" title="Câmara de Banabuiú - CE reabre inscrições de concurso público" rel="bookmark" style="display:block;">Câmara de Banabuiú</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a68845a2093cef1cfee6774e9169748d.png" class="lazyload" title="Câmara de Banabuiú - CE reabre inscrições de concurso público"></div>
+<div class="cc">CE</div>
+<div class="cd">7 vagas até R$ 4.271,60<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>05/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-morrinhos-ce-abre-concurso-publico-com-16-vagas-e-salarios-de-ate-3900" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-morrinhos-ce-abre-concurso-publico-com-16-vagas-e-salarios-de-ate-3900" title="Câmara de Morrinhos - CE abre concurso público com 16 vagas e salários de até R$ 3.900,00" rel="bookmark" style="display:block;">Câmara de Morrinhos</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/66ee8cd77e8d4f50cef37f459ccbd3d3.png" class="lazyload" title="Câmara de Morrinhos - CE abre concurso público com 16 vagas e salários de até R$ 3.900,00"></div>
+<div class="cc">CE</div>
+<div class="cd">16 vagas até R$ 3.900,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico</span></span>
+</div><div class="ce"><span>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifce-ce-abre-selecao-para-professor-substituto-em-crato" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifce-ce-abre-selecao-para-professor-substituto-em-crato" title="IFCE - CE abre seleção para professor substituto em Crato" rel="bookmark" style="display:block;">IFCE - Instituto Federal de Educação, Ciência e Tecnologia do Ceará</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFCE - CE abre seleção para professor substituto em Crato"></div>
+<div class="cc">CE</div>
+<div class="cd">1 vaga<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>31/12/2026 a<br>13/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/isgh-ce-abre-vagas-para-medicos-com-salarios-de-10117-no-hospital-regional-do-vale-do-jaguaribe" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/isgh-ce-abre-vagas-para-medicos-com-salarios-de-10117-no-hospital-regional-do-vale-do-jaguaribe" title="ISGH - CE abre vagas para médicos com salários de R$ 10.117,26 no Hospital Regional do Vale do Jaguaribe" rel="bookmark" style="display:block;">ISGH - Hospital Regional do Vale do Jaguaribe</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c293f03a97bcac0a8bd6ed383ab75eac.png" class="lazyload" title="ISGH - CE abre vagas para médicos com salários de R$ 10.117,26 no Hospital Regional do Vale do Jaguaribe"></div>
+<div class="cc">CE</div>
+<div class="cd">2 vagas + CR até R$ 10.117,26<br><span>Médico Cirurgião Torácico, Médico Radiologista<br><span>Superior</span></span>
+</div><div class="ce"><span>31/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/isgh-ce-prorroga-inscricoes-de-processo-seletivo-para-fonoaudiologo-na-casa-de-cuidado-do-ceara" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/isgh-ce-prorroga-inscricoes-de-processo-seletivo-para-fonoaudiologo-na-casa-de-cuidado-do-ceara" title="ISGH - CE prorroga inscrições de processo seletivo para fonoaudiólogo na Casa de Cuidado do Ceará" rel="bookmark" style="display:block;">ISGH - Instituto de Saúde e Gestão Hospitalar</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c293f03a97bcac0a8bd6ed383ab75eac.png" class="lazyload" title="ISGH - CE prorroga inscrições de processo seletivo para fonoaudiólogo na Casa de Cuidado do Ceará"></div>
+<div class="cc">CE</div>
+<div class="cd">1 vaga até R$ 4.133,24<br><span>Fonoaudiólogo(a)<br><span>Superior</span></span>
+</div><div class="ce"><span>Prorrogado<br>29/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/isgh-ce-prorroga-inscricoes-para-coordenador-de-psicologia-hospitalar-no-hrn" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/isgh-ce-prorroga-inscricoes-para-coordenador-de-psicologia-hospitalar-no-hrn" title="ISGH - CE prorroga inscrições para coordenador de psicologia hospitalar no HRN" rel="bookmark" style="display:block;">ISGH - Instituto de Saúde e Gestão Hospitalar</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c293f03a97bcac0a8bd6ed383ab75eac.png" class="lazyload" title="ISGH - CE prorroga inscrições para coordenador de psicologia hospitalar no HRN"></div>
+<div class="cc">CE</div>
+<div class="cd">1 vaga até R$ 4.159,37<br><span>Psicólogo(a)<br><span>Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>29/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/isgh-ce-prorroga-inscricoes-de-dois-dos-cinco-processos-seletivos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/isgh-ce-prorroga-inscricoes-de-dois-dos-cinco-processos-seletivos" title="ISGH - CE prorroga inscrições de dois dos cinco processos seletivos" rel="bookmark" style="display:block;">ISGH - Instituto de Saúde e Gestão Hospitalar</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c293f03a97bcac0a8bd6ed383ab75eac.png" class="lazyload" title="ISGH - CE prorroga inscrições de dois dos cinco processos seletivos"></div>
+<div class="cc">CE</div>
+<div class="cd">2 vagas + CR até R$ 11.306,51<br><span>Analista Contábil I, Médico Cardiologista para Ecocardiograma<br><span>Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>31/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/isgh-ce-abre-selecao-para-cargos-de-nivel-superior-com-remuneracao-de-10561" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/isgh-ce-abre-selecao-para-cargos-de-nivel-superior-com-remuneracao-de-10561" title="ISGH - CE abre seleção para cargos de nível superior com remuneração de R$ 10.561,41" rel="bookmark" style="display:block;">ISGH - Instituto de Saúde e Gestão Hospitalar</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c293f03a97bcac0a8bd6ed383ab75eac.png" class="lazyload" title="ISGH - CE abre seleção para cargos de nível superior com remuneração de R$ 10.561,41"></div>
+<div class="cc">CE</div>
+<div class="cd">2 vagas até R$ 10.561,41<br><span>Médico, Supervisor de Atendimento ao Cliente<br><span>Superior</span></span>
+</div><div class="ce"><span>29/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/isgh-ce-abre-vaga-e-cadastro-reserva-para-analista-de-desenvolvimento-humano-ii" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/isgh-ce-abre-vaga-e-cadastro-reserva-para-analista-de-desenvolvimento-humano-ii" title="ISGH - CE abre vaga e cadastro reserva para Analista de Desenvolvimento Humano II" rel="bookmark" style="display:block;">ISGH - Instituto de Saúde e Gestão Hospitalar</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c293f03a97bcac0a8bd6ed383ab75eac.png" class="lazyload" title="ISGH - CE abre vaga e cadastro reserva para Analista de Desenvolvimento Humano II"></div>
+<div class="cc">CE</div>
+<div class="cd">1 vaga + CR até R$ 3.770,56<br><span>Analista de Desenvolvimento Humano II<br><span>Superior</span></span>
+</div><div class="ce"><span>30/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-aracati-ce-abre-concursos-para-agente-comunitario-de-saude-e-interprete-de-libras" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-aracati-ce-abre-concursos-para-agente-comunitario-de-saude-e-interprete-de-libras" title="Prefeitura de Aracati - CE abre concursos para Agente Comunitário de Saúde e Intérprete de Libras" rel="bookmark" style="display:block;">Prefeitura de Aracati</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/30ce70c9c3b45502a197fdfa53de2760.png" class="lazyload" title="Prefeitura de Aracati - CE abre concursos para Agente Comunitário de Saúde e Intérprete de Libras"></div>
+<div class="cc">CE</div>
+<div class="cd">60 vagas até R$ 3.242,00<br><span>Agente Comunitário de Saúde, Tradutor e Intérprete de Libras<br><span>Médio / Técnico</span></span>
+</div><div class="ce"><span>07/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-boa-viagem-ce-abre-concurso-publico-com-vagas-para-diversas-areas-de-atuacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-boa-viagem-ce-abre-concurso-publico-com-vagas-para-diversas-areas-de-atuacao" title="Prefeitura de Boa Viagem - CE abre concurso público com vagas para diversas áreas de atuação" rel="bookmark" style="display:block;">Prefeitura de Boa Viagem</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3592f6a4cf74218f10f2b9f965522eb4.png" class="lazyload" title="Prefeitura de Boa Viagem - CE abre concurso público com vagas para diversas áreas de atuação"></div>
+<div class="cc">CE</div>
+<div class="cd">1001 vagas até R$ 14.718,92<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>17/12/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/prefeitura-de-boa-viagem-ce" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-carius-ce-abre-selecao-para-banco-de-gestores-escolares" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-carius-ce-abre-selecao-para-banco-de-gestores-escolares" title="Prefeitura de Cariús - CE abre seleção para Banco de Gestores Escolares" rel="bookmark" style="display:block;">Prefeitura de Cariús</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/e36bfcec3257553895467c21cbbca223.png" class="lazyload" title="Prefeitura de Cariús - CE abre seleção para Banco de Gestores Escolares"></div>
+<div class="cc">CE</div>
+<div class="cd">Vagas não informadas<br><span>Diretor Escolar<br><span>Superior</span></span>
+</div><div class="ce"><span>05/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-iraucuba-ce-abre-selecao-para-cadastro-reserva-em-diversas-areas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-iraucuba-ce-abre-selecao-para-cadastro-reserva-em-diversas-areas" title="Prefeitura de Irauçuba - CE abre seleção para cadastro reserva em diversas áreas" rel="bookmark" style="display:block;">Prefeitura de Irauçuba</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/02d2443814194e6013ac5b04de047c27.png" class="lazyload" title="Prefeitura de Irauçuba - CE abre seleção para cadastro reserva em diversas áreas"></div>
+<div class="cc">CE</div>
+<div class="cd">Cadastro reserva, até R$ 3.000,00<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>05/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-itaitinga-ce-abre-concursos-publicos-com-centenas-de-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-itaitinga-ce-abre-concursos-publicos-com-centenas-de-vagas" title="Prefeitura de Itaitinga - CE abre concursos públicos com centenas de vagas" rel="bookmark" style="display:block;">Prefeitura de Itaitinga</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/f30d426cc23c3f1b9edc560e972e3e35.png" class="lazyload" title="Prefeitura de Itaitinga - CE abre concursos públicos com centenas de vagas"></div>
+<div class="cc">CE</div>
+<div class="cd">328 vagas até R$ 8.977,95<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>25/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-itapaje-ce-abre-selecao-com-salarios-de-ate-2565" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-itapaje-ce-abre-selecao-com-salarios-de-ate-2565" title="Prefeitura de Itapajé - CE abre seleção com salários de até R$ 2.565,32" rel="bookmark" style="display:block;">Prefeitura de Itapajé</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fd283e221a33e94f5351434c523fd9e4.png" class="lazyload" title="Prefeitura de Itapajé - CE abre seleção com salários de até R$ 2.565,32"></div>
+<div class="cc">CE</div>
+<div class="cd">Vagas até R$ 2.565,32<br><span>Motorista D, Professor de Educação Básica<br><span>Fundamental / Superior Incompleto / Superior</span></span>
+</div><div class="ce"><span>06/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-jaguaretama-ce-anuncia-vagas-de-nivel-superior-na-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-jaguaretama-ce-anuncia-vagas-de-nivel-superior-na-educacao" title="Prefeitura de Jaguaretama - CE anuncia vagas de nível superior na educação" rel="bookmark" style="display:block;">Prefeitura de Jaguaretama</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d4f235df0f4666cbfd1a8015cebf49c0.png" class="lazyload" title="Prefeitura de Jaguaretama - CE anuncia vagas de nível superior na educação"></div>
+<div class="cc">CE</div>
+<div class="cd">9 vagas até R$ 4.500,00<br><span>Coordenador de Unidade Escolar de Ensino Fundamental, Professor de Educação Básica<br><span>Superior</span></span>
+</div><div class="ce"><span>29/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-jaguaretama-ce-abre-selecao-com-56-vagas-para-a-area-da-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-jaguaretama-ce-abre-selecao-com-56-vagas-para-a-area-da-educacao" title="Prefeitura de Jaguaretama - CE abre seleção com 56 vagas para a área da educação" rel="bookmark" style="display:block;">Prefeitura de Jaguaretama</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d4f235df0f4666cbfd1a8015cebf49c0.png" class="lazyload" title="Prefeitura de Jaguaretama - CE abre seleção com 56 vagas para a área da educação"></div>
+<div class="cc">CE</div>
+<div class="cd">56 vagas até R$ 2.121,00<br><span>Professor(a) Alfabetizador(a), Assistente Educacional, Professor(a)<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>29/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-quiterianopolis-ce-abre-concurso-publico-para-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-quiterianopolis-ce-abre-concurso-publico-para-diversos-cargos" title="Prefeitura de Quiterianópolis - CE abre concurso público para diversos cargos" rel="bookmark" style="display:block;">Prefeitura de Quiterianópolis</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c5e1df57ee849499df58ca1fdf16ff82.png" class="lazyload" title="Prefeitura de Quiterianópolis - CE abre concurso público para diversos cargos"></div>
+<div class="cc">CE</div>
+<div class="cd">67 vagas até R$ 6.152,15<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>10/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-santana-do-acarau-ce-retifica-concurso-e-selecao-publica-com-158-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-santana-do-acarau-ce-retifica-concurso-e-selecao-publica-com-158-vagas" title="Prefeitura de Santana do Acaraú - CE retifica concurso e seleção pública com 158 vagas" rel="bookmark" style="display:block;">Prefeitura de Santana do Acaraú</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/ced2a2b96f3ed3bb58023fac9df2401a.png" class="lazyload" title="Prefeitura de Santana do Acaraú - CE retifica concurso e seleção pública com 158 vagas"></div>
+<div class="cc">CE</div>
+<div class="cd">158 vagas até R$ 5.651,22<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>04/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-solonopole-ce-abre-concurso-com-186-vagas-e-cadastro-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-solonopole-ce-abre-concurso-com-186-vagas-e-cadastro-reserva" title="Prefeitura de Solonópole - CE abre concurso com 186 vagas e cadastro reserva" rel="bookmark" style="display:block;">Prefeitura de Solonópole</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3e4148240a7268ef62b607f262510b27.png" class="lazyload" title="Prefeitura de Solonópole - CE abre concurso com 186 vagas e cadastro reserva"></div>
+<div class="cc">CE</div>
+<div class="cd">186 vagas até R$ 9.500,37<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>25/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-solonopole-ce-abre-concurso-para-guarda-municipal" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-solonopole-ce-abre-concurso-para-guarda-municipal" title="Prefeitura de Solonópole - CE abre concurso para Guarda Municipal" rel="bookmark" style="display:block;">Prefeitura de Solonópole</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3e4148240a7268ef62b607f262510b27.png" class="lazyload" title="Prefeitura de Solonópole - CE abre concurso para Guarda Municipal"></div>
+<div class="cc">CE</div>
+<div class="cd">5 vagas + 10 vagas de CR até R$ 1.945,20<br><span>Guarda Municipal<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>25/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-fortim-ce-abre-selecao-para-odontologo-especialista" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-fortim-ce-abre-selecao-para-odontologo-especialista" title="Prefeitura de Fortim - CE abre seleção para odontólogo especialista" rel="bookmark" style="display:block;">Secretaria Municipal de Saúde de Fortim</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d64d24a659dc5c17a7ce1df52d16ce76.png" class="lazyload" title="Prefeitura de Fortim - CE abre seleção para odontólogo especialista"></div>
+<div class="cc">CE</div>
+<div class="cd">1 vaga até R$ 2.000,00<br><span>Odontólogo<br><span>Superior</span></span>
+</div><div class="ce"><span>30/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/semed-de-russas-ce-abre-selecao-para-professores-temporarios-e-substitutos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/semed-de-russas-ce-abre-selecao-para-professores-temporarios-e-substitutos" title="SEMED de Russas - CE abre seleção para professores temporários e substitutos" rel="bookmark" style="display:block;">SEMED - Secretaria Municipal da Educação e do Desporto Escolar</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b0639a6f7fc5f176922e7c87ee174144.png" class="lazyload" title="SEMED de Russas - CE abre seleção para professores temporários e substitutos"></div>
+<div class="cc">CE</div>
+<div class="cd">Vagas até R$ 2.592,41<br><span>Professor<br><span>Superior</span></span>
+</div><div class="ce"><span>04 a<br>06/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/sme-de-meruoca-ce-abre-selecao-para-formacao-de-banco-de-gestores-escolares" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/sme-de-meruoca-ce-abre-selecao-para-formacao-de-banco-de-gestores-escolares" title="SME de Meruoca - CE abre seleção para formação de banco de gestores escolares" rel="bookmark" style="display:block;">SME - Secretaria Municipal da Educação de Meruoca</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b50f7406749e2aa3897529583233ab77.png" class="lazyload" title="SME de Meruoca - CE abre seleção para formação de banco de gestores escolares"></div>
+<div class="cc">CE</div>
+<div class="cd"><br><span>Diretor Escolar<br><span>Superior</span></span>
+</div><div class="ce"><span>04 a<br>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufca-ce-abre-concurso-para-professor-do-magisterio-superior-com-10-vagas-e-cadastro-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufca-ce-abre-concurso-para-professor-do-magisterio-superior-com-10-vagas-e-cadastro-reserva" title="UFCA - CE abre concurso para professor do magistério superior com 10 vagas e cadastro reserva" rel="bookmark" style="display:block;">UFCA - Universidade Federal do Cariri</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/5c264521a0129ddb3644d5b8b58baf98.png" class="lazyload" title="UFCA - CE abre concurso para professor do magistério superior com 10 vagas e cadastro reserva"></div>
+<div class="cc">CE</div>
+<div class="cd">10 vagas até R$ 13.753,96<br><span>professor do magistério superior<br><span>Superior</span></span>
+</div><div class="ce"><span>30/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufca-ce-reabre-concurso-publico-para-professores-com-tres-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufca-ce-reabre-concurso-publico-para-professores-com-tres-vagas" title="UFCA - CE reabre concurso público para professores com três vagas" rel="bookmark" style="display:block;">UFCA - Universidade Federal do Cariri</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/5c264521a0129ddb3644d5b8b58baf98.png" class="lazyload" title="UFCA - CE reabre concurso público para professores com três vagas"></div>
+<div class="cc">CE</div>
+<div class="cd">3 vagas até R$ 14.945,96<br><span>Professor<br><span>Superior</span></span>
+</div><div class="ce"><span>Reabertura de<br>04 a<br>22/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufca-ce-reabre-concursos-publicos-com-duas-vagas-para-professores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufca-ce-reabre-concursos-publicos-com-duas-vagas-para-professores" title="UFCA - CE reabre concursos públicos com duas vagas para professores" rel="bookmark" style="display:block;">UFCA - Universidade Federal do Cariri</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/5c264521a0129ddb3644d5b8b58baf98.png" class="lazyload" title="UFCA - CE reabre concursos públicos com duas vagas para professores"></div>
+<div class="cc">CE</div>
+<div class="cd">2 vagas até R$ 14.945,96<br><span>Professor do Magistério Superior<br><span>Superior</span></span>
+</div><div class="ce"><span>Reabertura de<br>04 a<br>22/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div style="padding:10px; margin:0 auto;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2622407619291980" data-ad-slot="4406933812" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div id="MA" class="ua"><div class="uf">MARANHÃO</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/concurso-da-sead-ma-com-446-vagas-e-suspenso-pelo-tce-ma" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/concurso-da-sead-ma-com-446-vagas-e-suspenso-pelo-tce-ma" title="Concurso da SEAD - MA com 446 vagas é suspenso pelo TCE-MA" rel="bookmark" style="display:block;">SEAD - Secretaria de Estado da Administração</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b93324bf0aa21947a0f041edbcf26bff.png" class="lazyload" title="Concurso da SEAD - MA com 446 vagas é suspenso pelo TCE-MA"></div>
+<div class="cc">MA</div>
+<div class="cd">446 vagas até R$ 11.662,98<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>Suspenso</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/unificado-ma" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-itaipava-do-grajau-ma-anuncia-concurso-com-salarios-de-ate-5495" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-itaipava-do-grajau-ma-anuncia-concurso-com-salarios-de-ate-5495" title="Câmara de Itaipava do Grajaú - MA anuncia concurso com salários de até R$ 5.495,80" rel="bookmark" style="display:block;">Câmara de Itaipava do Grajaú</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/118934cde48f2a4bbd882ba877b3a689.png" class="lazyload" title="Câmara de Itaipava do Grajaú - MA anuncia concurso com salários de até R$ 5.495,80"></div>
+<div class="cc">MA</div>
+<div class="cd">7 vagas até R$ 5.495,80<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>04/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifma-ma-abre-processo-seletivo-para-professores-no-curso-de-pos-graduacao-em-codo" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifma-ma-abre-processo-seletivo-para-professores-no-curso-de-pos-graduacao-em-codo" title="IFMA - MA abre processo seletivo para professores no curso de pós-graduação em Codó" rel="bookmark" style="display:block;">IFMA - Instituto Federal de Educação, Ciência e Tecnologia do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFMA - MA abre processo seletivo para professores no curso de pós-graduação em Codó"></div>
+<div class="cc">MA</div>
+<div class="cd">4 vagas até R$ 1.850,00<br><span>Professor Regente<br><span>Superior</span></span>
+</div><div class="ce"><span>31/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifma-ma-abre-processo-seletivo-para-professores-visitantes-com-salarios-de-ate-26-3-mil" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifma-ma-abre-processo-seletivo-para-professores-visitantes-com-salarios-de-ate-26-3-mil" title="IFMA - MA abre processo seletivo para professores visitantes com salários de até R$ 26,3 mil" rel="bookmark" style="display:block;">IFMA - Instituto Federal de Educação, Ciência e Tecnologia do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFMA - MA abre processo seletivo para professores visitantes com salários de até R$ 26,3 mil"></div>
+<div class="cc">MA</div>
+<div class="cd">2 vagas até R$ 26.326,81<br><span>Professor Visitante, Professor Visitante Estrangeiro<br><span>Superior</span></span>
+</div><div class="ce"><span>09/02/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifma-ma-abre-seletivo-para-professor-substituto-de-historia-em-barreirinhas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifma-ma-abre-seletivo-para-professor-substituto-de-historia-em-barreirinhas" title="IFMA - MA abre seletivo para professor substituto de História em Barreirinhas" rel="bookmark" style="display:block;">IFMA - Instituto Federal de Educação, Ciência e Tecnologia do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFMA - MA abre seletivo para professor substituto de História em Barreirinhas"></div>
+<div class="cc">MA</div>
+<div class="cd">1 vaga até R$ 8.340,33<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>07/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifma-ma-abre-processo-seletivo-para-professor-substituto-em-santa-ines" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifma-ma-abre-processo-seletivo-para-professor-substituto-em-santa-ines" title="IFMA - MA abre processo seletivo para professor substituto em Santa Inês" rel="bookmark" style="display:block;">IFMA - Instituto Federal de Educação, Ciência e Tecnologia do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFMA - MA abre processo seletivo para professor substituto em Santa Inês"></div>
+<div class="cc">MA</div>
+<div class="cd">1 vaga<br><span>Professor do Ensino Básico, Técnico e Tecnológico<br><span>Superior</span></span>
+</div><div class="ce"><span>04 a<br>11/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-imperatriz-ma-abre-concurso-para-a-guarda-municipal" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-imperatriz-ma-abre-concurso-para-a-guarda-municipal" title="Prefeitura de Imperatriz - MA abre concurso para a Guarda Municipal" rel="bookmark" style="display:block;">Prefeitura de Imperatriz</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/ebf73c3f2fa3f827c62d6c94a1afb67e.png" class="lazyload" title="Prefeitura de Imperatriz - MA abre concurso para a Guarda Municipal"></div>
+<div class="cc">MA</div>
+<div class="cd">30 vagas até R$ 2.833,21<br><span>Guarda Municipal<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>18/01 a<br>08/03/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-itinga-do-maranhao-ma-abre-processo-seletivo-para-professores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-itinga-do-maranhao-ma-abre-processo-seletivo-para-professores" title="Prefeitura de Itinga do Maranhão - MA abre processo seletivo para professores" rel="bookmark" style="display:block;">Prefeitura de Itinga do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/e496cfd834c7890e18a337c019e960d9.png" class="lazyload" title="Prefeitura de Itinga do Maranhão - MA abre processo seletivo para professores"></div>
+<div class="cc">MA</div>
+<div class="cd">33 vagas<br><span>Professor de Educação Infantil, Professor de Ensino Fundamental<br><span>Superior</span></span>
+</div><div class="ce"><span>02 a<br>15/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sambaiba-ma-abre-concurso-com-97-vagas-imediatas-e-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sambaiba-ma-abre-concurso-com-97-vagas-imediatas-e-cadastro-de-reserva" title="Prefeitura de Sambaíba - MA abre concurso com 97 vagas imediatas e cadastro de reserva" rel="bookmark" style="display:block;">Prefeitura de Sambaíba</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c09a0a9722e30201728a133592e3fc32.png" class="lazyload" title="Prefeitura de Sambaíba - MA abre concurso com 97 vagas imediatas e cadastro de reserva"></div>
+<div class="cc">MA</div>
+<div class="cd">97 vagas até R$ 7.298,20<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>23/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-mateus-do-maranhao-ma-abre-tres-concursos-publicos-com-diversas-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-mateus-do-maranhao-ma-abre-tres-concursos-publicos-com-diversas-vagas" title="Prefeitura de São Mateus do Maranhão - MA abre três concursos públicos com diversas vagas" rel="bookmark" style="display:block;">Prefeitura de São Mateus do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a88a269f2c8ea3030614ed8205cfb5ec.png" class="lazyload" title="Prefeitura de São Mateus do Maranhão - MA abre três concursos públicos com diversas vagas"></div>
+<div class="cc">MA</div>
+<div class="cd">314 vagas até R$ 5.130,65<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>21/12/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/prefeitura-de-sao-mateus-do-maranhao-ma" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/seap-ma-abre-12-processos-seletivos-para-cadastro-reserva-em-unidades-prisionais" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/seap-ma-abre-12-processos-seletivos-para-cadastro-reserva-em-unidades-prisionais" title="SEAP - MA abre 12 processos seletivos para cadastro reserva em unidades prisionais" rel="bookmark" style="display:block;">SEAP - Secretaria de Estado de Administração Penitenciária</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/db5cb9d2f69fbdfab82391b60c986cea.png" class="lazyload" title="SEAP - MA abre 12 processos seletivos para cadastro reserva em unidades prisionais"></div>
+<div class="cc">MA</div>
+<div class="cd">Cadastro reserva até R$ 3.644,68<br><span>Técnico Penitenciário, Especialista Penitenciário, Auxiliar Penitenciário<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>11/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/semed-de-sao-luis-ma-abre-seletivo-para-banco-de-ate-350-gestores-escolares" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/semed-de-sao-luis-ma-abre-seletivo-para-banco-de-ate-350-gestores-escolares" title="SEMED de São Luís - MA abre seletivo para banco de até 350 gestores escolares" rel="bookmark" style="display:block;">SEMED - Secretaria Municipal de Educação de São Luís</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/afd9bec3320cbef578b0f3dcf5363f3f.png" class="lazyload" title="SEMED de São Luís - MA abre seletivo para banco de até 350 gestores escolares"></div>
+<div class="cc">MA</div>
+<div class="cd">Vagas até R$ 8.612,22<br><span>Diretor de Unidade de Ensino, Diretor-Adjunto de Unidade de Ensino<br><span>Superior</span></span>
+</div><div class="ce"><span>30/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uema-ma-abre-concurso-para-professor-adjunto-no-curso-de-medicina" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uema-ma-abre-concurso-para-professor-adjunto-no-curso-de-medicina" title="UEMA - MA abre concurso para professor adjunto no curso de Medicina" rel="bookmark" style="display:block;">UEMA - Universidade Estadual do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fa9a2468310cedb3a0290d78783a43c5.png" class="lazyload" title="UEMA - MA abre concurso para professor adjunto no curso de Medicina"></div>
+<div class="cc">MA</div>
+<div class="cd">10 vagas até R$ 12.819,14<br><span>Professor adjunto<br><span>Superior</span></span>
+</div><div class="ce"><span>27/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uema-ma-abre-selecao-para-professores-substitutos-de-direito-e-ciencias-biologicas-em-lago-da-pedra" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uema-ma-abre-selecao-para-professores-substitutos-de-direito-e-ciencias-biologicas-em-lago-da-pedra" title="UEMA - MA abre seleção para professores substitutos de Direito e Ciências Biológicas em Lago da Pedra" rel="bookmark" style="display:block;">UEMA - Universidade Estadual do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fa9a2468310cedb3a0290d78783a43c5.png" class="lazyload" title="UEMA - MA abre seleção para professores substitutos de Direito e Ciências Biológicas em Lago da Pedra"></div>
+<div class="cc">MA</div>
+<div class="cd">2 vagas até R$ 3.624,64<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>30/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uema-ma-abre-processo-seletivo-para-professores-substitutos-no-curso-de-letras" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uema-ma-abre-processo-seletivo-para-professores-substitutos-no-curso-de-letras" title="UEMA - MA abre processo seletivo para professores substitutos no curso de Letras" rel="bookmark" style="display:block;">UEMA - Universidade Estadual do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fa9a2468310cedb3a0290d78783a43c5.png" class="lazyload" title="UEMA - MA abre processo seletivo para professores substitutos no curso de Letras"></div>
+<div class="cc">MA</div>
+<div class="cd">4 vagas até R$ 3.624,64<br><span>Professor Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>30/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uemasul-ma-abre-seletivo-para-professores-substitutos-em-educacao-especial" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uemasul-ma-abre-seletivo-para-professores-substitutos-em-educacao-especial" title="UEMASUL - MA abre seletivo para professores substitutos em Educação Especial" rel="bookmark" style="display:block;">UEMASUL - Universidade Estadual da Região Tocantina do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/aede576151e99cc05d017d13a1afd0c1.png" class="lazyload" title="UEMASUL - MA abre seletivo para professores substitutos em Educação Especial"></div>
+<div class="cc">MA</div>
+<div class="cd">3 vagas em cadastro reserva até R$ 4.216,81<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>03/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uemasul-ma-abre-processos-seletivos-para-professores-substitutos-em-imperatriz" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uemasul-ma-abre-processos-seletivos-para-professores-substitutos-em-imperatriz" title="UEMASUL - MA abre processos seletivos para professores substitutos em Imperatriz" rel="bookmark" style="display:block;">UEMASUL - Universidade Estadual da Região Tocantina do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/aede576151e99cc05d017d13a1afd0c1.png" class="lazyload" title="UEMASUL - MA abre processos seletivos para professores substitutos em Imperatriz"></div>
+<div class="cc">MA</div>
+<div class="cd">Vagas até R$ 4.216,81<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>03/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufma-ma-abre-concurso-publico-com-40-vagas-para-professores-do-magisterio-superior-na-classe-a" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufma-ma-abre-concurso-publico-com-40-vagas-para-professores-do-magisterio-superior-na-classe-a" title="UFMA - MA abre concurso público com 40 vagas para professores do magistério superior na classe A" rel="bookmark" style="display:block;">UFMA - Universidade Federal do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/bfc07a60f77745b5ba650eced14d5cb5.png" class="lazyload" title="UFMA - MA abre concurso público com 40 vagas para professores do magistério superior na classe A"></div>
+<div class="cc">MA</div>
+<div class="cd">40 vagas até R$ 13.753,96<br><span>Professor<br><span>Superior</span></span>
+</div><div class="ce"><span>06/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufma-ma-abre-processo-seletivo-para-professor-visitante-em-programa-de-pos-graduacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufma-ma-abre-processo-seletivo-para-professor-visitante-em-programa-de-pos-graduacao" title="UFMA - MA abre processo seletivo para professor visitante em programa de pós-graduação" rel="bookmark" style="display:block;">UFMA - Universidade Federal do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/bfc07a60f77745b5ba650eced14d5cb5.png" class="lazyload" title="UFMA - MA abre processo seletivo para professor visitante em programa de pós-graduação"></div>
+<div class="cc">MA</div>
+<div class="cd">1 vaga<br><span>Professor visitante<br><span>Superior</span></span>
+</div><div class="ce"><span>03/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufma-ma-abre-vaga-para-professor-visitante-em-saude-coletiva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufma-ma-abre-vaga-para-professor-visitante-em-saude-coletiva" title="UFMA - MA abre vaga para professor visitante em Saúde Coletiva" rel="bookmark" style="display:block;">UFMA - Universidade Federal do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/bfc07a60f77745b5ba650eced14d5cb5.png" class="lazyload" title="UFMA - MA abre vaga para professor visitante em Saúde Coletiva"></div>
+<div class="cc">MA</div>
+<div class="cd">1 vaga<br><span>Professor visitante<br><span>Superior</span></span>
+</div><div class="ce"><span>20/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufma-ma-abre-vaga-para-professor-visitante-estrangeiro-em-sao-luis" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufma-ma-abre-vaga-para-professor-visitante-estrangeiro-em-sao-luis" title="UFMA - MA abre vaga para professor visitante estrangeiro em São Luís" rel="bookmark" style="display:block;">UFMA - Universidade Federal do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/bfc07a60f77745b5ba650eced14d5cb5.png" class="lazyload" title="UFMA - MA abre vaga para professor visitante estrangeiro em São Luís"></div>
+<div class="cc">MA</div>
+<div class="cd">1 vaga<br><span>Professor Visitante Estrangeiro<br><span>Superior</span></span>
+</div><div class="ce"><span>03/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufma-ma-abre-vaga-para-professor-visitante-em-energia-e-ambiente" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufma-ma-abre-vaga-para-professor-visitante-em-energia-e-ambiente" title="UFMA - MA abre vaga para professor visitante em Energia e Ambiente" rel="bookmark" style="display:block;">UFMA - Universidade Federal do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/bfc07a60f77745b5ba650eced14d5cb5.png" class="lazyload" title="UFMA - MA abre vaga para professor visitante em Energia e Ambiente"></div>
+<div class="cc">MA</div>
+<div class="cd">1 vaga<br><span>Professor visitante<br><span>Superior</span></span>
+</div><div class="ce"><span>03/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/concurso-da-sead-ma-que-inclui-a-seduc-e-suspenso-pelo-tce-ma" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/concurso-da-sead-ma-que-inclui-a-seduc-e-suspenso-pelo-tce-ma" title="Concurso da SEAD - MA que inclui a SEDUC é suspenso pelo TCE-MA" rel="bookmark" style="display:block;">SEAD - Secretaria de Estado da Administração</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b93324bf0aa21947a0f041edbcf26bff.png" class="lazyload" title="Concurso da SEAD - MA que inclui a SEDUC é suspenso pelo TCE-MA"></div>
+<div class="cc">MA</div>
+<div class="cd">2317 vagas até R$ 14.950,78<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>Suspenso</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/unificado-ma" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div style="padding:10px; margin:0 auto;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2622407619291980" data-ad-slot="4406933812" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div id="PB" class="ua"><div class="uf">PARAÍBA</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/dpe-pb-abre-concurso-publico-com-salarios-de-ate-5197" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/dpe-pb-abre-concurso-publico-com-salarios-de-ate-5197" title="DPE - PB abre concurso público com salários de até R$ 5.197,50" rel="bookmark" style="display:block;">DPE - Defensoria Pública do Estado da Paraíba</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/cf2d489a1f98765ab1743a4e020ac5dd.png" class="lazyload" title="DPE - PB abre concurso público com salários de até R$ 5.197,50"></div>
+<div class="cc">PB</div>
+<div class="cd">20 vagas até R$ 5.197,50<br><span>Técnico da Defensoria, Analista da Defensoria<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>04/01/2027</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/dpe-pb" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-campina-grande-pb-reabre-inscricoes-para-guarda-civil-municipal" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-campina-grande-pb-reabre-inscricoes-para-guarda-civil-municipal" title="Prefeitura de Campina Grande - PB reabre inscrições para Guarda Civil Municipal" rel="bookmark" style="display:block;">Prefeitura de Campina Grande</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c280bac7820b58f04ba3cf41ada74d67.png" class="lazyload" title="Prefeitura de Campina Grande - PB reabre inscrições para Guarda Civil Municipal"></div>
+<div class="cc">PB</div>
+<div class="cd">30 vagas até R$ 3.071,68<br><span>Guarda Civil Municipal<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>Reaberto até<br>20/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-campina-grande-pb-reabre-inscricoes-para-concurso-publico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-campina-grande-pb-reabre-inscricoes-para-concurso-publico" title="Prefeitura de Campina Grande - PB reabre inscrições para concurso público" rel="bookmark" style="display:block;">Prefeitura de Campina Grande</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c280bac7820b58f04ba3cf41ada74d67.png" class="lazyload" title="Prefeitura de Campina Grande - PB reabre inscrições para concurso público"></div>
+<div class="cc">PB</div>
+<div class="cd">935 vagas até R$ 8.816,66<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>20/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-campina-grande-pb-reabre-inscricoes-de-concurso-publico-para-agente-de-transito" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-campina-grande-pb-reabre-inscricoes-de-concurso-publico-para-agente-de-transito" title="Prefeitura de Campina Grande - PB reabre inscrições de concurso público para Agente de Trânsito" rel="bookmark" style="display:block;">Prefeitura de Campina Grande</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c280bac7820b58f04ba3cf41ada74d67.png" class="lazyload" title="Prefeitura de Campina Grande - PB reabre inscrições de concurso público para Agente de Trânsito"></div>
+<div class="cc">PB</div>
+<div class="cd">40 vagas até R$ 3.170,83<br><span>Agente de Trânsito<br><span>Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>20/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-gurjao-pb-abre-concurso-publico-com-42-vagas-e-salarios-de-ate-6400" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-gurjao-pb-abre-concurso-publico-com-42-vagas-e-salarios-de-ate-6400" title="Prefeitura de Gurjão - PB abre concurso público com 42 vagas e salários de até R$ 6.400,00" rel="bookmark" style="display:block;">Prefeitura de Gurjão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/76331036013e7381484f9031c99af7c8.png" class="lazyload" title="Prefeitura de Gurjão - PB abre concurso público com 42 vagas e salários de até R$ 6.400,00"></div>
+<div class="cc">PB</div>
+<div class="cd">42 vagas até R$ 6.400,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>07/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-santa-luzia-pb-abre-concurso-publico-com-168-vagas-em-diversos-niveis" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-santa-luzia-pb-abre-concurso-publico-com-168-vagas-em-diversos-niveis" title="Prefeitura de Santa Luzia - PB abre concurso público com 168 vagas em diversos níveis" rel="bookmark" style="display:block;">Prefeitura de Santa Luzia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/687b6d2fe292006ded086fa7ed7facbe.png" class="lazyload" title="Prefeitura de Santa Luzia - PB abre concurso público com 168 vagas em diversos níveis"></div>
+<div class="cc">PB</div>
+<div class="cd">168 vagas até R$ 5.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>10/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sousa-pb-abre-concurso-publico-com-45-vagas-para-professores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sousa-pb-abre-concurso-publico-com-45-vagas-para-professores" title="Prefeitura de Sousa - PB abre concurso público com 45 vagas para professores" rel="bookmark" style="display:block;">Prefeitura de Sousa</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/089f31edb85cb5af833b621f9353e34e.png" class="lazyload" title="Prefeitura de Sousa - PB abre concurso público com 45 vagas para professores"></div>
+<div class="cc">PB</div>
+<div class="cd">45 vagas até R$ 5.387,16<br><span>Professor da Educação Básica II<br><span>Superior</span></span>
+</div><div class="ce"><span>14/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/secretaria-municipal-de-educacao-de-santa-luzia-pb-abre-vagas-para-gestor-escolar" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/secretaria-municipal-de-educacao-de-santa-luzia-pb-abre-vagas-para-gestor-escolar" title="Secretaria Municipal de Educação de Santa Luzia - PB abre vagas para gestor escolar" rel="bookmark" style="display:block;">Secretaria Municipal de Educação de Santa Luzia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/687b6d2fe292006ded086fa7ed7facbe.png" class="lazyload" title="Secretaria Municipal de Educação de Santa Luzia - PB abre vagas para gestor escolar"></div>
+<div class="cc">PB</div>
+<div class="cd">7 vagas<br><span>Gestor Escolar<br><span>Superior</span></span>
+</div><div class="ce"><span>30/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/secretaria-municipal-de-saude-de-pianco-pb-abre-15-vagas-para-residencia-medica" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/secretaria-municipal-de-saude-de-pianco-pb-abre-15-vagas-para-residencia-medica" title="Secretaria Municipal de Saúde de Piancó - PB abre 15 vagas para residência médica" rel="bookmark" style="display:block;">Secretaria Municipal de Saúde de Piancó</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/4ac306587d2ef6e3b3db312a86b97f9d.png" class="lazyload" title="Secretaria Municipal de Saúde de Piancó - PB abre 15 vagas para residência médica"></div>
+<div class="cc">PB</div>
+<div class="cd">15 vagas até R$ 10.000,00<br><span>Residência Médica<br><span>Superior</span></span>
+</div><div class="ce"><span>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uepb-pb-abre-processo-seletivo-para-professores-substitutos-no-departamento-de-odontologia" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uepb-pb-abre-processo-seletivo-para-professores-substitutos-no-departamento-de-odontologia" title="UEPB - PB abre processo seletivo para professores substitutos no Departamento de Odontologia" rel="bookmark" style="display:block;">UEPB - Universidade Estadual da Paraíba</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/cf7446d6df92ab9a8110d1f732cf1e76.png" class="lazyload" title="UEPB - PB abre processo seletivo para professores substitutos no Departamento de Odontologia"></div>
+<div class="cc">PB</div>
+<div class="cd">2 vagas até R$ 4.815,68<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>18 a<br>28/03/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uepb-pb-abre-selecoes-para-20-vagas-com-salarios-de-ate-4757" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uepb-pb-abre-selecoes-para-20-vagas-com-salarios-de-ate-4757" title="UEPB - PB abre seleções para 20 vagas com salários de até R$ 4.757,47" rel="bookmark" style="display:block;">UEPB - Universidade Estadual da Paraíba</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/cf7446d6df92ab9a8110d1f732cf1e76.png" class="lazyload" title="UEPB - PB abre seleções para 20 vagas com salários de até R$ 4.757,47"></div>
+<div class="cc">PB</div>
+<div class="cd">20 vagas até R$ 4.757,47<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>18/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uepb-pb-abre-processo-seletivo-para-professor-substituto-de-letras" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uepb-pb-abre-processo-seletivo-para-professor-substituto-de-letras" title="UEPB - PB abre processo seletivo para professor substituto de Letras" rel="bookmark" style="display:block;">UEPB - Universidade Estadual da Paraíba</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/cf7446d6df92ab9a8110d1f732cf1e76.png" class="lazyload" title="UEPB - PB abre processo seletivo para professor substituto de Letras"></div>
+<div class="cc">PB</div>
+<div class="cd">1 vaga até R$ 4.815,68<br><span>Professor Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>25/01 a<br>05/02/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufcg-pb-abre-processo-seletivo-para-professor-substituto-em-pombal" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufcg-pb-abre-processo-seletivo-para-professor-substituto-em-pombal" title="UFCG - PB abre processo seletivo para professor substituto em Pombal" rel="bookmark" style="display:block;">UFCG - Universidade Federal de Campina Grande</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/212e36131ee62389ed215da7913449d0.png" class="lazyload" title="UFCG - PB abre processo seletivo para professor substituto em Pombal"></div>
+<div class="cc">PB</div>
+<div class="cd">1 vaga<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>11/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div id="PE" class="ua"><div class="uf">PERNAMBUCO</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="da" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/crc-pe-abre-concurso-publico-com-vagas-para-niveis-medio-e-superior-em-recife" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/crc-pe-abre-concurso-publico-com-vagas-para-niveis-medio-e-superior-em-recife" title="CRC-PE abre concurso público com vagas para níveis médio e superior em Recife" rel="bookmark" style="display:block;">CRC - Conselho Regional de Contabilidade de Pernambuco</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d9ef59f2fad7201096b0b64449ca7a98.png" class="lazyload" title="CRC-PE abre concurso público com vagas para níveis médio e superior em Recife"></div>
+<div class="cc">PE</div>
+<div class="cd">4 vagas até R$ 4.908,39<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>19/01/2027</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/crc-pe" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/aeb-de-belo-jardim-pe-abre-vagas-para-professores-do-magisterio-superior-em-diversas-areas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/aeb-de-belo-jardim-pe-abre-vagas-para-professores-do-magisterio-superior-em-diversas-areas" title="AEB de Belo Jardim - PE abre vagas para professores do magistério superior em diversas áreas" rel="bookmark" style="display:block;">AEB - Autarquia Educacional de Belo Jardim</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/7a8399a1f9ecc8a179dc3b882a66dbb0.png" class="lazyload" title="AEB de Belo Jardim - PE abre vagas para professores do magistério superior em diversas áreas"></div>
+<div class="cc">PE</div>
+<div class="cd">2 vagas + CR até R$ 31,67 por hora-aula<br><span>Professor<br><span>Superior</span></span>
+</div><div class="ce"><span>13/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/aesga-pe-abre-processo-seletivo-com-vagas-para-professores-de-nivel-superior" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/aesga-pe-abre-processo-seletivo-com-vagas-para-professores-de-nivel-superior" title="AESGA - PE abre processo seletivo com vagas para professores de nível superior" rel="bookmark" style="display:block;">AESGA - Autarquia do Ensino Superior de Garanhuns</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/aaa71d6bdcd2f3fee12a14422d440a84.png" class="lazyload" title="AESGA - PE abre processo seletivo com vagas para professores de nível superior"></div>
+<div class="cc">PE</div>
+<div class="cd">3 vagas até R$ 39,44 por hora-aula<br><span>Professor<br><span>Superior</span></span>
+</div><div class="ce"><span>04/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-petrolina-pe-abre-concurso-com-17-vagas-e-salarios-de-ate-8561" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-petrolina-pe-abre-concurso-com-17-vagas-e-salarios-de-ate-8561" title="Câmara de Petrolina - PE abre concurso com 17 vagas e salários de até R$ 8.561,42" rel="bookmark" style="display:block;">Câmara de Petrolina</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d51ab94d154f371003912f9a9d3a89ae.png" class="lazyload" title="Câmara de Petrolina - PE abre concurso com 17 vagas e salários de até R$ 8.561,42"></div>
+<div class="cc">PE</div>
+<div class="cd">17 vagas até R$ 8.561,42<br><span>Analista Legislativo, Procurador, Técnico Legislativo<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>11/01/2027</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/camara-de-petrolina-pe" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/secretaria-de-defesa-social-e-de-administracao-pe-retificam-concurso-para-a-policia-civil" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/secretaria-de-defesa-social-e-de-administracao-pe-retificam-concurso-para-a-policia-civil" title="Secretaria de Defesa Social e de Administração - PE retificam concurso para a Polícia Civil" rel="bookmark" style="display:block;">PC - Polícia Civil</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/36ff12caca1930152743d7eea8292080.png" class="lazyload" title="Secretaria de Defesa Social e de Administração - PE retificam concurso para a Polícia Civil"></div>
+<div class="cc">PE</div>
+<div class="cd">1.315 vagas até R$ 13.560,00<br><span>Agente de Polícia, Delegado de Polícia, Escrivão de Polícia<br><span>Superior</span></span>
+</div><div class="ce"><span>16/12/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/policia-civil-pe" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-altinho-pe-abre-50-vagas-para-cuidador-escolar" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-altinho-pe-abre-50-vagas-para-cuidador-escolar" title="Prefeitura de Altinho - PE abre 50 vagas para cuidador escolar" rel="bookmark" style="display:block;">Prefeitura de Altinho</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6017d8a27efa4e270554fac4f7bb785d.png" class="lazyload" title="Prefeitura de Altinho - PE abre 50 vagas para cuidador escolar"></div>
+<div class="cc">PE</div>
+<div class="cd">50 vagas<br><span>Cuidador Escolar (Profissional de Apoio)<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-custodia-pe-prorroga-inscricoes-de-concurso-publico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-custodia-pe-prorroga-inscricoes-de-concurso-publico" title="Prefeitura de Custódia - PE prorroga inscrições de concurso público" rel="bookmark" style="display:block;">Prefeitura de Custódia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/aad0066c96dd1440e6ecfe917f1f6998.png" class="lazyload" title="Prefeitura de Custódia - PE prorroga inscrições de concurso público"></div>
+<div class="cc">PE</div>
+<div class="cd">384 vagas até R$ 8.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-gloria-do-goita-pe-abre-concurso-publico-com-16-vagas-para-guarda-municipal" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-gloria-do-goita-pe-abre-concurso-publico-com-16-vagas-para-guarda-municipal" title="Prefeitura de Glória do Goitá - PE abre concurso público com 16 vagas para Guarda Municipal" rel="bookmark" style="display:block;">Prefeitura de Glória do Goitá</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/81a6eb8fccf85357299e4faf01d7c771.png" class="lazyload" title="Prefeitura de Glória do Goitá - PE abre concurso público com 16 vagas para Guarda Municipal"></div>
+<div class="cc">PE</div>
+<div class="cd">16 vagas até R$ 2.376,00<br><span>Guarda Municipal<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>15/02/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-gloria-do-goita-pe-abre-279-vagas-na-area-da-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-gloria-do-goita-pe-abre-279-vagas-na-area-da-educacao" title="Prefeitura de Glória do Goitá - PE abre 279 vagas na área da educação" rel="bookmark" style="display:block;">Prefeitura de Glória do Goitá</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/81a6eb8fccf85357299e4faf01d7c771.png" class="lazyload" title="Prefeitura de Glória do Goitá - PE abre 279 vagas na área da educação"></div>
+<div class="cc">PE</div>
+<div class="cd">279 vagas até R$ 2.800,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-jurema-pe-abre-concurso-publico-com-113-vagas-em-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-jurema-pe-abre-concurso-publico-com-113-vagas-em-diversos-cargos" title="Prefeitura de Jurema - PE abre concurso público com 113 vagas em diversos cargos" rel="bookmark" style="display:block;">Prefeitura de Jurema</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/36ff12caca1930152743d7eea8292080.png" class="lazyload" title="Prefeitura de Jurema - PE abre concurso público com 113 vagas em diversos cargos"></div>
+<div class="cc">PE</div>
+<div class="cd">113 vagas até R$ 8.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-oroco-pe-abre-selecao-com-107-vagas-para-a-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-oroco-pe-abre-selecao-com-107-vagas-para-a-educacao" title="Prefeitura de Orocó - PE abre seleção com 107 vagas para a Educação" rel="bookmark" style="display:block;">Prefeitura de Orocó</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/660c12fbba6e9fcc0de8fdd8a2be705e.png" class="lazyload" title="Prefeitura de Orocó - PE abre seleção com 107 vagas para a Educação"></div>
+<div class="cc">PE</div>
+<div class="cd">107 vagas até R$ 2.026,49<br><span>Auxiliar Educacional, Professor<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>05/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-caetano-pe-abre-concurso-publico-com-salarios-de-ate-3242" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-caetano-pe-abre-concurso-publico-com-salarios-de-ate-3242" title="Prefeitura de São Caetano - PE abre concurso público com salários de até R$ 3.242,00" rel="bookmark" style="display:block;">Prefeitura de São Caetano</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/ede46848f34aaacc73f63c25ee2586bb.png" class="lazyload" title="Prefeitura de São Caetano - PE abre concurso público com salários de até R$ 3.242,00"></div>
+<div class="cc">PE</div>
+<div class="cd">46 vagas até R$ 3.242,00<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>07/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-do-paulista-pe-abre-selecao-com-100-vagas-para-apoio-escolar" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-do-paulista-pe-abre-selecao-com-100-vagas-para-apoio-escolar" title="Prefeitura do Paulista - PE abre seleção com 100 vagas para apoio escolar" rel="bookmark" style="display:block;">Prefeitura do Paulista</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/0d3378412530b0887ebf7613033b8375.png" class="lazyload" title="Prefeitura do Paulista - PE abre seleção com 100 vagas para apoio escolar"></div>
+<div class="cc">PE</div>
+<div class="cd">100 vagas até R$ 1.800,00<br><span>Profissional de Apoio Escolar<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>29/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/seap-pe-abre-concurso-publico-com-700-vagas-para-policial-penal" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/seap-pe-abre-concurso-publico-com-700-vagas-para-policial-penal" title="SEAP - PE abre concurso público com 700 vagas para policial penal" rel="bookmark" style="display:block;">SEAP - Secretaria de Administração Penitenciária e Ressocialização</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/36ff12caca1930152743d7eea8292080.png" class="lazyload" title="SEAP - PE abre concurso público com 700 vagas para policial penal"></div>
+<div class="cc">PE</div>
+<div class="cd">700 vagas até R$ 5.667,92<br><span>Policial Penal<br><span>Superior</span></span>
+</div><div class="ce"><span>04/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/secretaria-de-infraestrutura-de-bonito-pe-abre-selecao-com-20-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/secretaria-de-infraestrutura-de-bonito-pe-abre-selecao-com-20-vagas" title="Secretaria de Infraestrutura de Bonito - PE abre seleção com 20 vagas" rel="bookmark" style="display:block;">Secretaria de Infraestrutura de Bonito</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/36ff12caca1930152743d7eea8292080.png" class="lazyload" title="Secretaria de Infraestrutura de Bonito - PE abre seleção com 20 vagas"></div>
+<div class="cc">PE</div>
+<div class="cd">20 vagas até R$ 1.621,00<br><span>Vários Cargos<br><span>Fundamental / Médio</span></span>
+</div><div class="ce"><span>14/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/secretaria-de-educacao-de-petrolandia-pe-abre-selecao-para-professores-com-150-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/secretaria-de-educacao-de-petrolandia-pe-abre-selecao-para-professores-com-150-vagas" title="Secretaria de Educação de Petrolândia - PE abre seleção para professores com 150 vagas" rel="bookmark" style="display:block;">Secretaria Municipal de Educação de Petrolândia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a308b303eedd750eb9d6782a9daf6f3f.png" class="lazyload" title="Secretaria de Educação de Petrolândia - PE abre seleção para professores com 150 vagas"></div>
+<div class="cc">PE</div>
+<div class="cd">150 vagas até R$ 3.847,97<br><span>Professor<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>10/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-bonito-pe-abre-selecao-com-198-vagas-na-saude" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-bonito-pe-abre-selecao-com-198-vagas-na-saude" title="Prefeitura de Bonito - PE abre seleção com 198 vagas na saúde" rel="bookmark" style="display:block;">Secretaria Municipal de Saúde de Bonito</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/36ff12caca1930152743d7eea8292080.png" class="lazyload" title="Prefeitura de Bonito - PE abre seleção com 198 vagas na saúde"></div>
+<div class="cc">PE</div>
+<div class="cd">198 vagas até R$ 1.621,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>14/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-casinhas-pe-abre-23-vagas-para-profissionais-de-saude-de-niveis-tecnico-e-superior" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-casinhas-pe-abre-23-vagas-para-profissionais-de-saude-de-niveis-tecnico-e-superior" title="Prefeitura de Casinhas - PE abre 23 vagas para profissionais de saúde de níveis técnico e superior" rel="bookmark" style="display:block;">Secretaria Municipal de Saúde de Casinhas</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1ebc4dd6c72da8f1c8409fddc771242b.png" class="lazyload" title="Prefeitura de Casinhas - PE abre 23 vagas para profissionais de saúde de níveis técnico e superior"></div>
+<div class="cc">PE</div>
+<div class="cd">23 vagas até R$ 2.200,00 por plantão<br><span>Técnico de Enfermagem, Médico<br><span>Técnico / Superior</span></span>
+</div><div class="ce"><span>05/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufpe-prorroga-inscricoes-de-concurso-para-docente-na-area-de-eletromagnetismo-fotonica" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufpe-prorroga-inscricoes-de-concurso-para-docente-na-area-de-eletromagnetismo-fotonica" title="UFPE prorroga inscrições de concurso para docente na área de Eletromagnetismo/Fotônica" rel="bookmark" style="display:block;">UFPE - Universidade Federal de Pernambuco</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/182d1b16398db308195d2e9a4dbc8ee8.png" class="lazyload" title="UFPE prorroga inscrições de concurso para docente na área de Eletromagnetismo/Fotônica"></div>
+<div class="cc">PE</div>
+<div class="cd">1 vaga até R$ 26.326,81<br><span>Professor Titular-Livre do Magistério Superior<br><span>Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>15/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/univasf-pe-abre-processo-seletivo-com-18-vagas-para-professor-regente-em-diversas-areas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/univasf-pe-abre-processo-seletivo-com-18-vagas-para-professor-regente-em-diversas-areas" title="Univasf - PE abre processo seletivo com 18 vagas para professor regente em diversas áreas" rel="bookmark" style="display:block;">Univasf - Universidade Federal do Vale do São Francisco</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/8ba3078586adc7fef67b6b3329edf798.png" class="lazyload" title="Univasf - PE abre processo seletivo com 18 vagas para professor regente em diversas áreas"></div>
+<div class="cc">PE</div>
+<div class="cd">18 vagas até R$ 1.850,00<br><span>Professor regente<br><span>Superior</span></span>
+</div><div class="ce"><span>10/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div style="padding:10px; margin:0 auto;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2622407619291980" data-ad-slot="4406933812" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div id="PI" class="ua"><div class="uf">PIAUÍ</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifpi-pi-abre-vaga-para-professor-substituto-em-pio-ix" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifpi-pi-abre-vaga-para-professor-substituto-em-pio-ix" title="IFPI - PI abre vaga para professor substituto em Pio IX" rel="bookmark" style="display:block;">IFPI - Instituto Federal de Educação, Ciência e Tecnologia do Piauí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFPI - PI abre vaga para professor substituto em Pio IX"></div>
+<div class="cc">PI</div>
+<div class="cd">1 vaga<br><span>Professor do Ensino Básico, Técnico e Tecnológico<br><span>Superior</span></span>
+</div><div class="ce"><span>04/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/impa-pi-abre-processo-seletivo-para-professores-com-salarios-de-ate-24496" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/impa-pi-abre-processo-seletivo-para-professores-com-salarios-de-ate-24496" title="IMPA - PI abre processo seletivo para professores com salários de até R$ 24.496,29" rel="bookmark" style="display:block;">IMPA - Instituto de Matemática Pura e Aplicada</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/2f014962155362c086146601cb53e023.png" class="lazyload" title="IMPA - PI abre processo seletivo para professores com salários de até R$ 24.496,29"></div>
+<div class="cc">PI</div>
+<div class="cd">3 vagas até R$ 24.496,29<br><span>Professor<br><span>Superior</span></span>
+</div><div class="ce"><span>25/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-angical-do-piaui-pi-abre-concurso-publico-com-31-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-angical-do-piaui-pi-abre-concurso-publico-com-31-vagas" title="Prefeitura de Angical do Piauí - PI abre concurso público com 31 vagas" rel="bookmark" style="display:block;">Prefeitura de Angical do Piauí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d4fdf9c46154865512d4ad04ed5aaec1.png" class="lazyload" title="Prefeitura de Angical do Piauí - PI abre concurso público com 31 vagas"></div>
+<div class="cc">PI</div>
+<div class="cd">31 vagas até R$ 6.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-angical-do-piaui-pi-abre-selecao-para-diversos-cargos-na-educacao-e-saude" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-angical-do-piaui-pi-abre-selecao-para-diversos-cargos-na-educacao-e-saude" title="Prefeitura de Angical do Piauí - PI abre seleção para diversos cargos na educação e saúde" rel="bookmark" style="display:block;">Prefeitura de Angical do Piauí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d4fdf9c46154865512d4ad04ed5aaec1.png" class="lazyload" title="Prefeitura de Angical do Piauí - PI abre seleção para diversos cargos na educação e saúde"></div>
+<div class="cc">PI</div>
+<div class="cd">Vagas até R$ 3.000,00<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>04/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-betania-do-piaui-pi-abre-32-vagas-para-professores-e-cadastro-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-betania-do-piaui-pi-abre-32-vagas-para-professores-e-cadastro-reserva" title="Prefeitura de Betânia do Piauí - PI abre 32 vagas para professores e cadastro reserva" rel="bookmark" style="display:block;">Prefeitura de Betânia do Piauí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b6a6a27e6ce21f447b60db735b577a6b.png" class="lazyload" title="Prefeitura de Betânia do Piauí - PI abre 32 vagas para professores e cadastro reserva"></div>
+<div class="cc">PI</div>
+<div class="cd">32 vagas até R$ 2.565,32<br><span>Professor<br><span>Superior</span></span>
+</div><div class="ce"><span>07/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-conceicao-do-caninde-pi-abre-selecao-com-65-vagas-e-cadastro-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-conceicao-do-caninde-pi-abre-selecao-com-65-vagas-e-cadastro-reserva" title="Prefeitura de Conceição do Canindé - PI abre seleção com 65 vagas e cadastro reserva" rel="bookmark" style="display:block;">Prefeitura de Conceição do Canindé</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/aa768411fb0758e53cfe8cb4d71e9590.png" class="lazyload" title="Prefeitura de Conceição do Canindé - PI abre seleção com 65 vagas e cadastro reserva"></div>
+<div class="cc">PI</div>
+<div class="cd">65 vagas até R$ 2.565,32<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>07/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-cristino-castro-pi-abre-processo-seletivo-com-128-vagas-e-salarios-de-ate-2565" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-cristino-castro-pi-abre-processo-seletivo-com-128-vagas-e-salarios-de-ate-2565" title="Prefeitura de Cristino Castro - PI abre processo seletivo com 128 vagas e salários de até R$ 2.565,31" rel="bookmark" style="display:block;">Prefeitura de Cristino Castro</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/267a33e91de6bb39953842134d6d3c25.png" class="lazyload" title="Prefeitura de Cristino Castro - PI abre processo seletivo com 128 vagas e salários de até R$ 2.565,31"></div>
+<div class="cc">PI</div>
+<div class="cd">128 vagas até R$ 2.565,31<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>04 a<br>15/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-elesbao-veloso-pi-abre-concurso-publico-com-91-vagas-e-cadastro-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-elesbao-veloso-pi-abre-concurso-publico-com-91-vagas-e-cadastro-reserva" title="Prefeitura de Elesbão Veloso - PI abre concurso público com 91 vagas e cadastro reserva" rel="bookmark" style="display:block;">Prefeitura de Elesbão Veloso</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d4fdf9c46154865512d4ad04ed5aaec1.png" class="lazyload" title="Prefeitura de Elesbão Veloso - PI abre concurso público com 91 vagas e cadastro reserva"></div>
+<div class="cc">PI</div>
+<div class="cd">91 vagas até R$ 6.010,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>11/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-francisco-ayres-pi-anuncia-continuidade-de-processo-seletivo" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-francisco-ayres-pi-anuncia-continuidade-de-processo-seletivo" title="Prefeitura de Francisco Ayres - PI anuncia continuidade de processo seletivo" rel="bookmark" style="display:block;">Prefeitura de Francisco Ayres</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a0d055e83f5bf91db1cd6a918b32769f.png" class="lazyload" title="Prefeitura de Francisco Ayres - PI anuncia continuidade de processo seletivo"></div>
+<div class="cc">PI</div>
+<div class="cd">15 vagas até R$ 2.579,92<br><span>Professor, Psicólogo, Psicopedagogo<br><span>Superior</span></span>
+</div><div class="ce"><span>09/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-landri-sales-pi-retifica-concurso-com-54-vagas-para-a-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-landri-sales-pi-retifica-concurso-com-54-vagas-para-a-educacao" title="Prefeitura de Landri Sales - PI retifica concurso com 54 vagas para a educação" rel="bookmark" style="display:block;">Prefeitura de Landri Sales</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d4fdf9c46154865512d4ad04ed5aaec1.png" class="lazyload" title="Prefeitura de Landri Sales - PI retifica concurso com 54 vagas para a educação"></div>
+<div class="cc">PI</div>
+<div class="cd">54 vagas até R$ 5.130,64<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>10/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-parnaiba-pi-abre-concurso-publico-para-guarda-civil-municipal-com-100-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-parnaiba-pi-abre-concurso-publico-para-guarda-civil-municipal-com-100-vagas" title="Prefeitura de Parnaíba - PI abre concurso público para Guarda Civil Municipal com 100 vagas" rel="bookmark" style="display:block;">Prefeitura de Parnaíba</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b93fabafe4454c05438e7753c2b5f7b4.png" class="lazyload" title="Prefeitura de Parnaíba - PI abre concurso público para Guarda Civil Municipal com 100 vagas"></div>
+<div class="cc">PI</div>
+<div class="cd">25 vagas até R$ 5.184,00<br><span>Guarda Civil Municipal<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>01/03/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-piracuruca-pi-abre-selecao-com-250-vagas-para-cuidador-escolar" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-piracuruca-pi-abre-selecao-com-250-vagas-para-cuidador-escolar" title="Prefeitura de Piracuruca - PI abre seleção com 250 vagas para cuidador escolar" rel="bookmark" style="display:block;">Prefeitura de Piracuruca</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/870f4d022a20d9c2934b5e4ee804c7d8.png" class="lazyload" title="Prefeitura de Piracuruca - PI abre seleção com 250 vagas para cuidador escolar"></div>
+<div class="cc">PI</div>
+<div class="cd">250 vagas até R$ 1.621,00<br><span>Cuidador Escolar<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>18/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-juliao-pi-retoma-concurso-publico-com-110-vagas-efetivas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-juliao-pi-retoma-concurso-publico-com-110-vagas-efetivas" title="Prefeitura de São Julião - PI retoma concurso público com 110 vagas efetivas" rel="bookmark" style="display:block;">Prefeitura de São Julião</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b7b177067cb38696916e3b67dfc6ff84.png" class="lazyload" title="Prefeitura de São Julião - PI retoma concurso público com 110 vagas efetivas"></div>
+<div class="cc">PI</div>
+<div class="cd">110 vagas até R$ 6.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>22/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-raimundo-nonato-pi-abre-selecao-com-199-vagas-e-cadastro-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-raimundo-nonato-pi-abre-selecao-com-199-vagas-e-cadastro-reserva" title="Prefeitura de São Raimundo Nonato - PI abre seleção com 199 vagas e cadastro reserva" rel="bookmark" style="display:block;">Prefeitura de São Raimundo Nonato</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/ce9f30005c9f1f036545a1239f82d6d5.png" class="lazyload" title="Prefeitura de São Raimundo Nonato - PI abre seleção com 199 vagas e cadastro reserva"></div>
+<div class="cc">PI</div>
+<div class="cd">199 vagas até R$ 2.600,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>29/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-uniao-pi-abre-concurso-publico-com-155-vagas-e-formacao-de-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-uniao-pi-abre-concurso-publico-com-155-vagas-e-formacao-de-cadastro-de-reserva" title="Prefeitura de União - PI abre concurso público com 155 vagas e formação de cadastro de reserva" rel="bookmark" style="display:block;">Prefeitura de União</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/be7bf78f67317e9e3f404b4b5fa54e26.png" class="lazyload" title="Prefeitura de União - PI abre concurso público com 155 vagas e formação de cadastro de reserva"></div>
+<div class="cc">PI</div>
+<div class="cd">155 vagas até R$ 6.156,76<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>06 a<br>30/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-urucui-pi-abre-processo-seletivo-para-34-professores-com-salario-de-2565" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-urucui-pi-abre-processo-seletivo-para-34-professores-com-salario-de-2565" title="Prefeitura de Uruçuí - PI abre processo seletivo para 34 professores com salário de R$ 2.565,32" rel="bookmark" style="display:block;">Prefeitura de Uruçuí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d4fdf9c46154865512d4ad04ed5aaec1.png" class="lazyload" title="Prefeitura de Uruçuí - PI abre processo seletivo para 34 professores com salário de R$ 2.565,32"></div>
+<div class="cc">PI</div>
+<div class="cd">34 vagas até R$ 2.565,32<br><span>Professor<br><span>Superior</span></span>
+</div><div class="ce"><span>29/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/simpiaui-pi-divulga-concursos-publicos-com-1883-vagas-em-29-municipios" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/simpiaui-pi-divulga-concursos-publicos-com-1883-vagas-em-29-municipios" title="SimPIAUÍ - PI divulga concursos públicos com 1.883 vagas em 29 municípios" rel="bookmark" style="display:block;">SimPIAUÍ - Seleções Integradas de Municípios do Piauí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3c02603e116df259ab7d4a3a434ff833.png" class="lazyload" title="SimPIAUÍ - PI divulga concursos públicos com 1.883 vagas em 29 municípios"></div>
+<div class="cc">PI</div>
+<div class="cd">1883 vagas até R$ 12750,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>06 a<br>30/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufdpar-pi-abre-concurso-para-professor-com-salario-de-14-9-mil" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufdpar-pi-abre-concurso-para-professor-com-salario-de-14-9-mil" title="UFDPar - PI abre concurso para professor com salário de R$ 14,9 mil" rel="bookmark" style="display:block;">UFDPar - Universidade Federal do Delta do Parnaíba</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/272fe0e3fcf6c31381aa32be9daef062.png" class="lazyload" title="UFDPar - PI abre concurso para professor com salário de R$ 14,9 mil"></div>
+<div class="cc">PI</div>
+<div class="cd">4 vagas até R$ 13.753,96<br><span>Professor do Magistério Superior<br><span>Superior</span></span>
+</div><div class="ce"><span>06/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufpi-pi-abre-processo-seletivo-para-professor-substituto-de-matematica-com-ganhos-de-ate-8058" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufpi-pi-abre-processo-seletivo-para-professor-substituto-de-matematica-com-ganhos-de-ate-8058" title="UFPI - PI abre processo seletivo para professor substituto de Matemática com ganhos de até R$ 8.058,29" rel="bookmark" style="display:block;">UFPI - Universidade Federal do Piauí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/61abf695ca9b0663042128678f2278bb.png" class="lazyload" title="UFPI - PI abre processo seletivo para professor substituto de Matemática com ganhos de até R$ 8.058,29"></div>
+<div class="cc">PI</div>
+<div class="cd">1 vaga até R$ 8.058,29<br><span>Professor Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>29/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufpi-pi-abre-vaga-para-professor-substituto-de-fisica-em-bom-jesus" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufpi-pi-abre-vaga-para-professor-substituto-de-fisica-em-bom-jesus" title="UFPI - PI abre vaga para professor substituto de Física em Bom Jesus" rel="bookmark" style="display:block;">UFPI - Universidade Federal do Piauí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/61abf695ca9b0663042128678f2278bb.png" class="lazyload" title="UFPI - PI abre vaga para professor substituto de Física em Bom Jesus"></div>
+<div class="cc">PI</div>
+<div class="cd">1 vaga até R$ 8.058,29<br><span>Professor Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>29/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufpi-pi-abre-vaga-para-professor-substituto-em-bom-jesus" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufpi-pi-abre-vaga-para-professor-substituto-em-bom-jesus" title="UFPI - PI abre vaga para professor substituto em Bom Jesus" rel="bookmark" style="display:block;">UFPI - Universidade Federal do Piauí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/61abf695ca9b0663042128678f2278bb.png" class="lazyload" title="UFPI - PI abre vaga para professor substituto em Bom Jesus"></div>
+<div class="cc">PI</div>
+<div class="cd">1 vaga até R$ 8.058,29<br><span>Professor Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>29/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufpi-pi-selecao-aberta-para-professor-de-engenharia-eletrica-com-salarios-de-ate-8340" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufpi-pi-selecao-aberta-para-professor-de-engenharia-eletrica-com-salarios-de-ate-8340" title="UFPI - PI: seleção aberta para professor de engenharia elétrica com salários de até R$ 8.340,33" rel="bookmark" style="display:block;">UFPI - Universidade Federal do Piauí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/61abf695ca9b0663042128678f2278bb.png" class="lazyload" title="UFPI - PI: seleção aberta para professor de engenharia elétrica com salários de até R$ 8.340,33"></div>
+<div class="cc">PI</div>
+<div class="cd">1 vaga até R$ 8.340,33<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>14/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div style="padding:10px; margin:0 auto;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2622407619291980" data-ad-slot="4406933812" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div id="RN" class="ua"><div class="uf">RIO GRANDE DO NORTE</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-afonso-bezerra-rn-abre-concurso-publico-com-11-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-afonso-bezerra-rn-abre-concurso-publico-com-11-vagas" title="Câmara de Afonso Bezerra - RN abre concurso público com 11 vagas" rel="bookmark" style="display:block;">Câmara de Afonso Bezerra</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/0d55cb1cc0ec430a1cfe5e3a2b93693f.png" class="lazyload" title="Câmara de Afonso Bezerra - RN abre concurso público com 11 vagas"></div>
+<div class="cc">RN</div>
+<div class="cd">11 vagas até R$ 2.500,00<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>21/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-pendencias-rn-abre-concurso-publico-com-11-vagas-imediatas-e-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-pendencias-rn-abre-concurso-publico-com-11-vagas-imediatas-e-cadastro-de-reserva" title="Câmara de Pendências - RN abre concurso público com 11 vagas imediatas e cadastro de reserva" rel="bookmark" style="display:block;">Câmara de Pendências</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/823dcb2f2658c49c378e634446004fa8.png" class="lazyload" title="Câmara de Pendências - RN abre concurso público com 11 vagas imediatas e cadastro de reserva"></div>
+<div class="cc">RN</div>
+<div class="cd">11 vagas até R$ 3.500,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>31/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/marinha-do-brasil-rn-ce-pe-e-al-abre-selecao-com-106-vagas-de-nivel-fundamental-e-medio-tecnico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/marinha-do-brasil-rn-ce-pe-e-al-abre-selecao-com-106-vagas-de-nivel-fundamental-e-medio-tecnico" title="Marinha do Brasil - RN, CE, PE e AL abre seleção com 106 vagas de nível fundamental e médio técnico" rel="bookmark" style="display:block;">Com3ºDN - Comando do 3º Distrito Naval da Marinha do Brasil</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/f5ad74d356b674769c7967a7ade56276.png" class="lazyload" title="Marinha do Brasil - RN, CE, PE e AL abre seleção com 106 vagas de nível fundamental e médio técnico"></div>
+<div class="cc">RN</div>
+<div class="cd">106 vagas<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico</span></span>
+</div><div class="ce"><span>03/02/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/defensoria-publica-do-rio-grande-do-norte-rn-abre-concurso-para-defensor-publico-substituto-com-salario-de-32379" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/defensoria-publica-do-rio-grande-do-norte-rn-abre-concurso-para-defensor-publico-substituto-com-salario-de-32379" title="Defensoria Pública do Rio Grande do Norte - RN abre concurso para Defensor Público Substituto com salário de R$ 32.379,22" rel="bookmark" style="display:block;">DPE/RN - Defensoria Pública do Estado do Rio Grande do Norte</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/40522d7d7859b88213aeb0a567b1683f.png" class="lazyload" title="Defensoria Pública do Rio Grande do Norte - RN abre concurso para Defensor Público Substituto com salário de R$ 32.379,22"></div>
+<div class="cc">RN</div>
+<div class="cd">10 vagas até R$ 32.379,22<br><span>Defensor Público Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>13/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifrn-rn-abre-processo-seletivo-com-10-vagas-para-docentes-bolsistas-em-projeto-espacial" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifrn-rn-abre-processo-seletivo-com-10-vagas-para-docentes-bolsistas-em-projeto-espacial" title="IFRN - RN abre processo seletivo com 10 vagas para docentes bolsistas em projeto espacial" rel="bookmark" style="display:block;">IFRN - Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFRN - RN abre processo seletivo com 10 vagas para docentes bolsistas em projeto espacial"></div>
+<div class="cc">RN</div>
+<div class="cd">12 vagas até R$ 400,00<br><span>Docente bolsista, Docentes voluntários<br><span>Superior</span></span>
+</div><div class="ce"><span>20/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifrn-rn-abre-selecao-para-professor-visitante-de-lingua-portuguesa-em-sao-paulo-do-potengi" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifrn-rn-abre-selecao-para-professor-visitante-de-lingua-portuguesa-em-sao-paulo-do-potengi" title="IFRN - RN abre seleção para professor visitante de língua portuguesa em São Paulo do Potengi" rel="bookmark" style="display:block;">IFRN - Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFRN - RN abre seleção para professor visitante de língua portuguesa em São Paulo do Potengi"></div>
+<div class="cc">RN</div>
+<div class="cd">1 vaga<br><span>Professor Visitante/Visitante Estrangeiro<br><span>Superior</span></span>
+</div><div class="ce"><span>13/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifrn-rn-abre-processo-seletivo-para-professores-de-matematica-com-salarios-de-ate-8340" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifrn-rn-abre-processo-seletivo-para-professores-de-matematica-com-salarios-de-ate-8340" title="IFRN - RN abre processo seletivo para professores de matemática com salários de até R$ 8.340,33" rel="bookmark" style="display:block;">IFRN - Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFRN - RN abre processo seletivo para professores de matemática com salários de até R$ 8.340,33"></div>
+<div class="cc">RN</div>
+<div class="cd">2 vagas até R$ 8.340,33<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>01/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifrn-rn-abre-processo-seletivo-para-professor-substituto-com-salario-de-ate-8340" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifrn-rn-abre-processo-seletivo-para-professor-substituto-com-salario-de-ate-8340" title="IFRN - RN abre processo seletivo para professor substituto com salário de até R$ 8.340,33" rel="bookmark" style="display:block;">IFRN - Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFRN - RN abre processo seletivo para professor substituto com salário de até R$ 8.340,33"></div>
+<div class="cc">RN</div>
+<div class="cd">1 vaga até R$ 8.340,33<br><span>Professor de Ensino Básico, Técnico e Tecnológico Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>01/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-bento-fernandes-rn-abre-processo-seletivo-com-208-vagas-temporarias" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-bento-fernandes-rn-abre-processo-seletivo-com-208-vagas-temporarias" title="Prefeitura de Bento Fernandes - RN abre processo seletivo com 208 vagas temporárias" rel="bookmark" style="display:block;">Prefeitura de Bento Fernandes</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/852f8f4df1df72924cd6b082c4476e15.png" class="lazyload" title="Prefeitura de Bento Fernandes - RN abre processo seletivo com 208 vagas temporárias"></div>
+<div class="cc">RN</div>
+<div class="cd">208 vagas<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>3 dias úteis da publicação<br>30/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-caraubas-rn-abre-processo-seletivo-com-82-vagas-e-cadastro-de-reserva-para-professores-e-supervisores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-caraubas-rn-abre-processo-seletivo-com-82-vagas-e-cadastro-de-reserva-para-professores-e-supervisores" title="Prefeitura de Caraúbas - RN abre processo seletivo com 82 vagas e cadastro de reserva para professores e supervisores" rel="bookmark" style="display:block;">Prefeitura de Caraúbas</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1e997367a3b77f3ab284b372089ae8c5.png" class="lazyload" title="Prefeitura de Caraúbas - RN abre processo seletivo com 82 vagas e cadastro de reserva para professores e supervisores"></div>
+<div class="cc">RN</div>
+<div class="cd">82 vagas até R$ 2.565,32<br><span>Professor, Professor Intérprete, Supervisor Escolar<br><span>Superior</span></span>
+</div><div class="ce"><span>03/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-extremoz-rn-abre-concurso-publico-com-474-vagas-de-nivel-superior" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-extremoz-rn-abre-concurso-publico-com-474-vagas-de-nivel-superior" title="Prefeitura de Extremoz - RN abre concurso público com 474 vagas de nível superior" rel="bookmark" style="display:block;">Prefeitura de Extremoz</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/9d018695c3802cd79b462118a8b1732b.png" class="lazyload" title="Prefeitura de Extremoz - RN abre concurso público com 474 vagas de nível superior"></div>
+<div class="cc">RN</div>
+<div class="cd">474 vagas até R$ 5.130,63<br><span>Vários Cargos<br><span>Superior</span></span>
+</div><div class="ce"><span>08/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-jucurutu-rn-abre-concurso-com-144-vagas-e-salarios-de-ate-4867" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-jucurutu-rn-abre-concurso-com-144-vagas-e-salarios-de-ate-4867" title="Prefeitura de Jucurutu - RN abre concurso com 144 vagas e salários de até R$ 4.867,69" rel="bookmark" style="display:block;">Prefeitura de Jucurutu</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/e0d79b02e8e28c3d28809424d276169c.png" class="lazyload" title="Prefeitura de Jucurutu - RN abre concurso com 144 vagas e salários de até R$ 4.867,69"></div>
+<div class="cc">RN</div>
+<div class="cd">144 vagas até R$ 4.867,69<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>07/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-passa-e-fica-rn-abre-processo-seletivo-com-60-vagas-em-diversos-niveis" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-passa-e-fica-rn-abre-processo-seletivo-com-60-vagas-em-diversos-niveis" title="Prefeitura de Passa e Fica - RN abre processo seletivo com 60 vagas em diversos níveis" rel="bookmark" style="display:block;">Prefeitura de Passa e Fica</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/ba81f7e85c9283bd94f36e4d67ec56ba.png" class="lazyload" title="Prefeitura de Passa e Fica - RN abre processo seletivo com 60 vagas em diversos níveis"></div>
+<div class="cc">RN</div>
+<div class="cd">60 vagas até R$ 3.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>29/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-santana-do-serido-rn-reabre-concurso-publico-para-odontologo" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-santana-do-serido-rn-reabre-concurso-publico-para-odontologo" title="Prefeitura de Santana do Seridó - RN reabre concurso público para Odontólogo" rel="bookmark" style="display:block;">Prefeitura de Santana do Seridó</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/471272a65608a4610a2e43eb74d8c694.png" class="lazyload" title="Prefeitura de Santana do Seridó - RN reabre concurso público para Odontólogo"></div>
+<div class="cc">RN</div>
+<div class="cd">1 vaga até R$ 2.183,09<br><span>Odontólogo<br><span>Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>07/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div id="SE" class="ua"><div class="uf">SERGIPE</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/sebrae-se-abre-selecao-para-bolsistas-com-remuneracao-de-5000" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/sebrae-se-abre-selecao-para-bolsistas-com-remuneracao-de-5000" title="Sebrae - SE abre seleção para bolsistas com remuneração de R$ 5.000,00" rel="bookmark" style="display:block;">Sebrae/SE - Serviço de Apoio às Micro e Pequenas Empresas de Sergipe</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6c9188035d8ffde9f0414063d4187f7e.png" class="lazyload" title="Sebrae - SE abre seleção para bolsistas com remuneração de R$ 5.000,00"></div>
+<div class="cc">SE</div>
+<div class="cd">3 vagas até R$ 5.000,00<br><span>Agente Local de Inovação<br><span>Superior</span></span>
+</div><div class="ce"><span>10/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+
+    <p style="text-align:center; margin:0; padding:20px 0 0 0; font-family:Inter; font-size:14px; font-weight:bold; color:#205c98;">
+        VISITE PERIODICAMENTE -
+        ATUALIZAÇÃO DIÁRIA!!!</p>
+    <p style="text-align:center; margin:0; padding:16px 0 16px 0; font-family:Inter; font-size:12px; font-weight:bold; color:#205c98;">
+        Muito obrigado por
+        visitar nosso site, esperamos que goste do nosso trabalho.<br/>Se você gostou de nossa página tecle Ctrl+D e
+        adicione aos seus favoritos.<br/>Sua visita é muito importante e sempre bem-vinda.</p>
+    <div class="ads30"><div class="ads31"><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="9825760010"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></div>
+
+</div>    </div>
+    <div id="lateral">
+        <div id="lateralnoticias">
+            <ul id="lista_lateral_noticias" class="lateral_social">
+                <li><a href="https://www.pciconcursos.com.br/noticias/banco-central-do-brasil-abre-concurso-com-50-vagas-para-tecnico"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/a48b88055b7a0fb56c00c47aa0db50d9.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Banco Central do Brasil abre concurso com 50 vagas para Técnico</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/banco-central-do-brasil-abre-concurso-com-100-vagas-de-auditor-no-df-rj-e-sp"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/a48b88055b7a0fb56c00c47aa0db50d9.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Banco Central do Brasil abre concurso com 100 vagas de Auditor no DF, RJ e SP</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/anpd-abre-concurso-com-50-vagas-de-especialista-e-salario-de-17726"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/a0eed74115e70645fca7104660d62c16.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>ANPD abre concurso com 50 vagas de especialista e salário de R$ 17.726,42</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/receita-federal-do-brasil-concurso-abre-146-vagas-para-auditor-e-analista-com-salarios-de-ate-22921"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/5d2e10b5f732a593f1274ad386e02565.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Receita Federal do Brasil - Concurso abre 146 vagas para Auditor e Analista com salários de até R$ 22.921,71</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-itu-sp-abre-concurso-com-94-vagas-e-salarios-de-ate-18847"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/1a3617e171be57f353d8684977ead4c9.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Itu - SP abre concurso com 94 vagas e salários de até R$ 18.847,36</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/coren-sp-abre-concurso-com-76-vagas-e-salarios-de-ate-10692"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/491e013d0c8795de9ed959ed580eeeda.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Coren - SP abre concurso com 76 vagas e salários de até R$ 10.692,00</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-osasco-sp-abre-concurso-com-107-vagas-e-salarios-de-ate-8856"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/c8a0ec3785d51f319eec995034b2f6d5.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Osasco - SP abre concurso com 107 vagas e salários de até R$ 8.856,70</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/seduc-sp-concurso-publico-oferece-5000-vagas-para-professores-de-ensino-fundamental-e-medio"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/573a0243bc5092432c10ac9acd0491d3.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Seduc-SP - Concurso Público oferece 5.000 vagas para professores de Ensino Fundamental e Médio</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-campinas-sp-abre-100-vagas-para-guarda-municipal-de-3-classe"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/3f099c6633d7fa72becc48d618002f02.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Campinas - SP abre 100 vagas para Guarda Municipal de 3ª Classe</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-jandira-sp-abre-quatro-concursos-com-1380-vagas-e-salarios-de-ate-12-mil"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/f5e9eb16c240b995b5320a329f9c8af9.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Jandira - SP abre quatro concursos com 1.380 vagas e salários de até R$ 12 mil</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/pm-sp-edital-de-concurso-publico-oferece-2000-vagas-para-aluno-soldado"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/6a2e53de62a64be38dba49d6b7bddcbc.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>PM - SP: Edital de concurso público oferece 2.000 vagas para Aluno-Soldado</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-paraguacu-mg-abre-concurso-publico-com-salarios-de-ate-20128"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/13827fa35802c6059f23529f9d6562aa.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Paraguaçu - MG abre concurso público com salários de até R$ 20.128,27</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-santa-luzia-mg-abre-concurso-publico-com-salarios-de-ate-8628"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/235304f35049dd093385cd614f9c28c0.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Santa Luzia - MG abre concurso público com salários de até R$ 8.628,87</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-corumbaiba-go-abre-concurso-publico-com-838-vagas-no-total"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/18a7271bb633333effc645a0dcee5a41.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Corumbaíba - GO abre concurso público com 838 vagas no total</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-barra-do-garcas-mt-abre-concurso-publico-com-vagas-na-educacao"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/ede76f09deee498de90d61b068074f94.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Barra do Garças - MT abre concurso público com vagas na educação</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/policia-civil-do-estado-do-acre-pcac-e-sead-ac-abrem-concurso-publico-com-salarios-de-ate-19505"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/9b2c82c37fae0d015dedb46c6b92fab7.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Polícia Civil do Estado do Acre (PCAC) e SEAD - AC abrem concurso público com salários de até R$ 19.505,66</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/concurso-da-sead-ma-com-446-vagas-e-suspenso-pelo-tce-ma"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/b93324bf0aa21947a0f041edbcf26bff.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Concurso da SEAD - MA com 446 vagas é suspenso pelo TCE-MA</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/crc-pe-abre-concurso-publico-com-vagas-para-niveis-medio-e-superior-em-recife"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/d9ef59f2fad7201096b0b64449ca7a98.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>CRC-PE abre concurso público com vagas para níveis médio e superior em Recife</a></li>
+            </ul>
+        </div>
+    </div>
+    <div id="footer">
+        <div>
+            <div class="footer-politica-de-privacidade"><a href="https://www.pciconcursos.com.br/politica-de-privacidade">Política de
+                    Privacidade e Cancelamento</a></div>
+            <div class="footer-copyright">2000-2026 PCI Concursos ®</div>
+            <div class="footer-redes-sociais">
+                <a target="_blank" href="https://t.me/pciconcursos" style="background-color:#0088cc;"
+                   title="Telegram"><i class="fas fa-paper-plane" style="font-size:12px;"></i></a>
+                <a target="_blank" href="https://www.facebook.com/pciconcursos" style="background-color:#3b5998;"
+                   title="Facebook"><i class="fab fa-facebook-f" style="font-size:18px;"></i></a>
+                <a target="_blank" href="https://www.linkedin.com/company/pciconcursos/posts/"
+                   style="background-color:#0077B5;" title="Linkedin"><i class="fab fa-linkedin-in"
+                                                                         style="font-size:18px;"></i></a>
+                <a target="_blank" href="https://x.com/pciconcursos" style="background-color:#000000;" title="X"><i
+                            class="fab fa-x-twitter" style="font-size:16px;"></i></a>
+                <a target="_blank" href="https://www.instagram.com/pciconcursos_oficial"
+                   style="background-color:#C13584;" title="Instagram"><i class="fab fa-instagram"
+                                                                          style="font-size:18px; margin-top:1px;"></i></a>
+            </div>
+            <div id="lgpd" style="display:none;"></div>
+        </div>
+    </div>
+</div>
+<script src="https://www.pciconcursos.com.br/js/jquery.slicknav.min.js"></script>
+<script src="https://www.pciconcursos.com.br/js/js.cookie.min.js"></script>
+<script src="https://www.pciconcursos.com.br/js/site.js?31998384"></script>
+<script src="https://www.pciconcursos.com.br/js/popper.min.js"></script>
+<script src="https://www.pciconcursos.com.br/js/bootstrap.js"></script>
+<script src="https://www.pciconcursos.com.br/js/concursos.js?31998384"></script>
+<script src="https://www.pciconcursos.com.br/js/mapasvg.js?31998384"></script>
+
+<script>if ('serviceWorker' in navigator && location.hostname === 'www.pciconcursos.com.br') { navigator.serviceWorker.register('/sw.js').catch(() => {}); }</script>
+<script src="https://www.pciconcursos.com.br/js/lazy.js" defer></script>
+<script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2622407619291980" crossorigin="anonymous" defer></script>
+<script src="https://www.googletagmanager.com/gtag/js?id=G-ELMBY7KMP0" defer></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-ELMBY7KMP0');
+</script></body>
+</html>
